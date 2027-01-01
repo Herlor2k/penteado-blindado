@@ -178,26 +178,27 @@
       <h2>Os 10 penteados que você vai aprender</h2>
       <p class="lead">Quatro deles são de nível iniciante. Comece por esses e avance no seu ritmo.</p>
     </div>
-    <div class="tabs filtros" role="group" aria-label="Filtrar penteados">
-      <button type="button" aria-pressed="true" data-filtro="">Todos</button>
-      <button type="button" aria-pressed="false" data-filtro="iniciante">Para começar</button>
-      <button type="button" aria-pressed="false" data-filtro="madrinha">Madrinha</button>
-      <button type="button" aria-pressed="false" data-filtro="festa">Festa e formatura</button>
-      <button type="button" aria-pressed="false" data-filtro="noiva">Noiva</button>
+    <!-- Duas faixas que correm da direita para a esquerda sem parar. O script duplica os cards para a volta não ter emenda. -->
+    <div class="faixas">
+      <div class="faixa">
+        <ul class="trilho">
+          <li><div class="slot" style="--ar:16/9" data-img="16-coque-baixo" data-label="A foto de abertura do penteado “Coque baixo com torções” (Guia 2, página 11)" data-size="1200 × 675" data-alt="Coque baixo com torções"></div><div><h3>Coque baixo com torções</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>40 a 50 min<br>Noiva e madrinha</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="17-semipreso" data-label="A foto de abertura do penteado “Semipreso com ondas” (Guia 2, página 25)" data-size="1200 × 675" data-alt="Semipreso com ondas"></div><div><h3>Semipreso com ondas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>35 a 45 min<br>Madrinha e formatura</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="18-rabo-alto" data-label="A foto de abertura do penteado “Rabo alto com volume” (Guia 2, página 31)" data-size="1200 × 675" data-alt="Rabo alto com volume"></div><div><h3>Rabo alto com volume</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>25 a 35 min<br>Formatura e festa</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="19-ondas-soltas" data-label="A foto de abertura do penteado “Ondas soltas marcadas” (Guia 2, página 41)" data-size="1200 × 675" data-alt="Ondas soltas marcadas"></div><div><h3>Ondas soltas marcadas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>30 a 45 min<br>Festa e ensaio de fotos</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="20-tranca-lateral" data-label="A foto de abertura do penteado “Trança lateral embutida” (Guia 2, página 35)" data-size="1200 × 675" data-alt="Trança lateral embutida"></div><div><h3>Trança lateral embutida</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Daminha e madrinha</p></div></li>
+        </ul>
+      </div>
+      <div class="faixa volta">
+        <ul class="trilho">
+          <li><div class="slot" style="--ar:16/9" data-img="21-cabelo-curto" data-label="A foto de abertura do penteado “Penteado para cabelo curto” (Guia 2, página 51)" data-size="1200 × 675" data-alt="Penteado para cabelo curto"></div><div><h3>Penteado para cabelo curto</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Eventos sociais</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="22-coque-despojado" data-label="A foto de abertura do penteado “Coque despojado com fios soltos” (Guia 2, página 21)" data-size="1200 × 675" data-alt="Coque despojado com fios soltos"></div><div><h3>Coque despojado com fios soltos</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Casamento no campo ou na praia</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="23-cabelo-ondulado" data-label="A foto de abertura do penteado “Penteado para cabelo ondulado” (Guia 2, página 55)" data-size="1200 × 675" data-alt="Penteado para cabelo ondulado"></div><div><h3>Penteado para cabelo ondulado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Noiva, madrinha e festa</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="24-coque-alto" data-label="A foto de abertura do penteado “Coque alto estruturado” (Guia 2, página 15)" data-size="1200 × 675" data-alt="Coque alto estruturado"></div><div><h3>Coque alto estruturado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>50 a 60 min<br>Noiva e festa de gala</p></div></li>
+          <li><div class="slot" style="--ar:16/9" data-img="25-veu-grinalda" data-label="A foto de abertura do penteado “Penteado com véu e grinalda” (Guia 2, página 45)" data-size="1200 × 675" data-alt="Penteado com véu e grinalda"></div><div><h3>Penteado com véu e grinalda</h3><p class="nivel n3"><i aria-hidden="true"></i>Avançado</p><p>60 a 75 min<br>Noiva</p></div></li>
+        </ul>
+      </div>
     </div>
-    <p class="sr" data-filtro-n aria-live="polite"></p>
-    <ul class="galeria">
-      <li data-tags="noiva madrinha iniciante"><div class="slot" style="--ar:16/9" data-img="16-coque-baixo" data-label="A foto de abertura do penteado “Coque baixo com torções” (Guia 2, página 11)" data-size="1200 × 675" data-alt="Coque baixo com torções"></div><div><h3>Coque baixo com torções</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>40 a 50 min<br>Noiva e madrinha</p></div></li>
-      <li data-tags="madrinha festa iniciante"><div class="slot" style="--ar:16/9" data-img="17-semipreso" data-label="A foto de abertura do penteado “Semipreso com ondas” (Guia 2, página 25)" data-size="1200 × 675" data-alt="Semipreso com ondas"></div><div><h3>Semipreso com ondas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>35 a 45 min<br>Madrinha e formatura</p></div></li>
-      <li data-tags="festa iniciante"><div class="slot" style="--ar:16/9" data-img="18-rabo-alto" data-label="A foto de abertura do penteado “Rabo alto com volume” (Guia 2, página 31)" data-size="1200 × 675" data-alt="Rabo alto com volume"></div><div><h3>Rabo alto com volume</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>25 a 35 min<br>Formatura e festa</p></div></li>
-      <li data-tags="festa iniciante"><div class="slot" style="--ar:16/9" data-img="19-ondas-soltas" data-label="A foto de abertura do penteado “Ondas soltas marcadas” (Guia 2, página 41)" data-size="1200 × 675" data-alt="Ondas soltas marcadas"></div><div><h3>Ondas soltas marcadas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>30 a 45 min<br>Festa e ensaio de fotos</p></div></li>
-      <li data-tags="madrinha"><div class="slot" style="--ar:16/9" data-img="20-tranca-lateral" data-label="A foto de abertura do penteado “Trança lateral embutida” (Guia 2, página 35)" data-size="1200 × 675" data-alt="Trança lateral embutida"></div><div><h3>Trança lateral embutida</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Daminha e madrinha</p></div></li>
-      <li data-tags="festa"><div class="slot" style="--ar:16/9" data-img="21-cabelo-curto" data-label="A foto de abertura do penteado “Penteado para cabelo curto” (Guia 2, página 51)" data-size="1200 × 675" data-alt="Penteado para cabelo curto"></div><div><h3>Penteado para cabelo curto</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Eventos sociais</p></div></li>
-      <li data-tags="noiva"><div class="slot" style="--ar:16/9" data-img="22-coque-despojado" data-label="A foto de abertura do penteado “Coque despojado com fios soltos” (Guia 2, página 21)" data-size="1200 × 675" data-alt="Coque despojado com fios soltos"></div><div><h3>Coque despojado com fios soltos</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Casamento no campo ou na praia</p></div></li>
-      <li data-tags="noiva madrinha festa"><div class="slot" style="--ar:16/9" data-img="23-cabelo-ondulado" data-label="A foto de abertura do penteado “Penteado para cabelo ondulado” (Guia 2, página 55)" data-size="1200 × 675" data-alt="Penteado para cabelo ondulado"></div><div><h3>Penteado para cabelo ondulado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Noiva, madrinha e festa</p></div></li>
-      <li data-tags="noiva festa"><div class="slot" style="--ar:16/9" data-img="24-coque-alto" data-label="A foto de abertura do penteado “Coque alto estruturado” (Guia 2, página 15)" data-size="1200 × 675" data-alt="Coque alto estruturado"></div><div><h3>Coque alto estruturado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>50 a 60 min<br>Noiva e festa de gala</p></div></li>
-      <li data-tags="noiva"><div class="slot" style="--ar:16/9" data-img="25-veu-grinalda" data-label="A foto de abertura do penteado “Penteado com véu e grinalda” (Guia 2, página 45)" data-size="1200 × 675" data-alt="Penteado com véu e grinalda"></div><div><h3>Penteado com véu e grinalda</h3><p class="nivel n3"><i aria-hidden="true"></i>Avançado</p><p>60 a 75 min<br>Noiva</p></div></li>
-    </ul>
     <p class="mods-note">Os tempos são estimativas para treino. No começo, é normal demorar mais.</p>
   </div>
 </section>

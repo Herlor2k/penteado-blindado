@@ -110,13 +110,23 @@ function loadSlot(slot) {
   next();
 }
 
+/* Faixas dos 10 penteados: duplica os cards para o movimento dar a volta sem emenda.
+   A cópia fica escondida para leitores de tela, que leem cada penteado uma vez só. */
+document.querySelectorAll(".trilho").forEach((t) =>
+  [...t.children].forEach((li) => {
+    const c = li.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    t.append(c);
+  })
+);
+
 const slots = [...document.querySelectorAll(".slot")];
 const slotIO = new IntersectionObserver(
   (entries) =>
     entries.forEach((en) => {
       if (!en.isIntersecting || en.target.dataset.pedida) return;
-      // Na galeria que arrasta para o lado, carrega todas as fotos juntas.
-      const galeria = en.target.closest(".places, .galeria");
+      // Nas galerias que andam para o lado, carrega todas as fotos juntas.
+      const galeria = en.target.closest(".places, .faixas");
       (galeria ? galeria.querySelectorAll(".slot") : [en.target]).forEach((s) => {
         s.dataset.pedida = "1";
         slotIO.unobserve(s);
@@ -250,23 +260,6 @@ function mostraQuiz(n, foco) {
   if (foco) quizOp.firstElementChild.focus({ preventScroll: true });
 }
 mostraQuiz(0);
-
-/* ---------- Filtro dos 10 penteados ---------- */
-const filtros = [...document.querySelectorAll("[data-filtro]")];
-const galeria = document.querySelector(".galeria");
-filtros.forEach((b) =>
-  b.addEventListener("click", () => {
-    filtros.forEach((x) => x.setAttribute("aria-pressed", x === b));
-    const tag = b.dataset.filtro;
-    let n = 0;
-    [...galeria.children].forEach((li) => {
-      li.hidden = Boolean(tag) && !li.dataset.tags.split(" ").includes(tag);
-      if (!li.hidden) n++;
-    });
-    galeria.scrollLeft = 0;
-    document.querySelector("[data-filtro-n]").textContent = `${n} penteados`;
-  })
-);
 
 /* ---------- Conta de atendimentos ---------- */
 const qtd = document.getElementById("qtd");
