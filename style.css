@@ -238,11 +238,12 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .zoom img{width:100%;height:auto;border-radius:10px}
 .zoom [data-fecha]{position:absolute;z-index:1;right:10px;top:10px;width:46px;height:46px;border:0;border-radius:50%;background:var(--wine-900);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
 
-/* ---------- 8. Para quem é ---------- */
-.who{display:grid;gap:14px}
-.who li{background:var(--cream);border-radius:var(--radius);padding:24px 28px}
-.who h3{color:var(--wine-700);margin-bottom:6px;font-size:1.7rem}
-.who p{color:var(--muted)}
+/* ---------- 8. Para quem é (arte em imagem) ----------
+   O fundo tem a mesma cor da arte, e as bordas de cima e dos lados se desfazem nele. */
+.para-quem{--bg:#fdf2e6}
+.arte-quem{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;
+  -webkit-mask:linear-gradient(to bottom,transparent,#000 4%),linear-gradient(to left,transparent,#000 4%),linear-gradient(to right,transparent,#000 3%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to bottom,transparent,#000 4%),linear-gradient(to left,transparent,#000 4%),linear-gradient(to right,transparent,#000 3%);mask-composite:intersect}
 
 /* ---------- 9. Bônus ---------- */
 .bonus{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto;background:var(--wine-800);border-radius:24px;padding:28px 44px 28px 28px}
@@ -373,7 +374,7 @@ footer p{max-width:78ch}
   .quick{padding:20px}
   .quiz{min-height:0}
   .materiais{grid-template-columns:1fr}
-  .who li{padding:20px 22px}
+  .arte-quem{width:100vw;max-width:none;margin-inline:calc(50% - 50vw)}
   .offer-body{padding:20px 20px 26px}
   .guarantee{grid-template-columns:1fr;gap:26px;text-align:center}
   .guarantee svg{width:150px;margin:0 auto}

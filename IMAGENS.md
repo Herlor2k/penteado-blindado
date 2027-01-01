@@ -42,6 +42,7 @@ A seção de depoimentos fica escondida até existir o primeiro print real.
 | `28-sos` | 900 × 1000 |
 | `29-bonus-portfolio` | 800 × 1000 |
 | `30-oferta-completa` | 1200 × 800 |
+| `31-para-quem` | 941 × 1672 |
 | `pagina-…` (6 arquivos) | Páginas dos PDFs, em "Veja algumas páginas por dentro" |
 | `fio-liso`, `fio-ondulado`, `fio-cacheado`, `fio-crespo` | Fotos dos tipos de cabelo |
 | `grampo-3d` | Imagem reserva do grampo, para aparelhos sem 3D |
