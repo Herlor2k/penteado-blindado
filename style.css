@@ -256,10 +256,11 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .offer-list{margin-top:22px}
 .offer-list li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:12px 0 12px 28px;border-bottom:1px solid var(--line);line-height:1.4}
 .offer-list li::before{content:"";position:absolute;left:0;top:1.02em;width:16px;height:16px;background:var(--wine-700);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
-.offer-list li:last-child{align-items:center}
-.offer-list b{color:var(--gold-ink);font-weight:700;white-space:nowrap}
+.offer-list li{align-items:center}
+.offer-list s{flex:none;color:var(--muted);font-size:.95rem;white-space:nowrap;text-decoration-color:var(--wine-700);text-decoration-thickness:1.5px}
 .price{text-align:center;margin:26px 0 22px}
-.price s{color:var(--muted)}
+.price .de{margin:0 0 10px;font-size:1.1rem;color:var(--muted)}
+.price s{color:var(--muted);text-decoration-color:var(--wine-700);text-decoration-thickness:2px}
 .price .v{display:flex;justify-content:center;align-items:flex-start;gap:6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:.95;color:var(--wine-900)}
 .price .v small{font-size:1.8rem;margin-top:.5rem}
 .price .v span{font-size:6rem;letter-spacing:-.02em}
