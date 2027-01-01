@@ -309,7 +309,7 @@ zoom.addEventListener("click", (e) => e.target.closest("img") || zoom.close());
 
 /* ---------- Grampo 3D ----------
    Só baixa depois que a página carregou. Sem placa de vídeo ou com economia de dados,
-   fica a imagem parada. Com "reduzir movimento" ligado, ele só gira quando a pessoa arrasta. */
+   fica a imagem parada. O giro é lento e contínuo. Com "reduzir movimento" ligado, ele só não segue o mouse. */
 function pode3d() {
   if (navigator.connection?.saveData) return false;
   try {

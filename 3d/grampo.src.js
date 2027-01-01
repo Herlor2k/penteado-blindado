@@ -304,6 +304,8 @@ function montarGrampo() {
 }
 
 /* ---------- Palco ---------- */
+const VELOCIDADE = (Math.PI * 2) / 24; // radianos por segundo
+
 export function iniciar(el, { parado = false, calmo = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: parado });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -341,33 +343,23 @@ export function iniciar(el, { parado = false, calmo = false } = {}) {
   inclina.add(eixo);
   cena.add(inclina);
 
-  let tempo = 0, antes = 0, arrasto = 0, vel = 0, pegou = null;
-  const mouse = { x: 0, y: 0 }, alvo = { x: 0, y: 0 };
+  let antes = 0, giro = 0, arrasto = 0, vel = 0, pegou = null;
+  const mouse = { y: 0 }, alvo = { y: 0 };
 
   function desenhar(agora = 0) {
     const dt = antes && agora ? Math.min((agora - antes) / 1000, 0.05) : 0;
     antes = agora;
-    tempo += dt;
-    const r = el.getBoundingClientRect();
-    const rolagem = THREE.MathUtils.clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
     const k = 1 - Math.exp(-dt * 5);
-    mouse.x += (alvo.x - mouse.x) * k;
     mouse.y += (alvo.y - mouse.y) * k;
     if (pegou === null) {
       arrasto += vel * dt;
       vel *= Math.exp(-dt * 2.2);
-      // Depois do giro, volta devagar para a frente mais próxima.
-      const frente = Math.round(arrasto / (Math.PI * 2)) * Math.PI * 2;
-      arrasto += (frente - arrasto) * (1 - Math.exp(-dt * (Math.abs(vel) < 0.6 ? 1.1 : 0)));
     }
-    const quieto = parado || calmo; // calmo: só se mexe quando a pessoa arrasta
-    const e = quieto ? 1 : Math.min(1, tempo / 1.9);
-    const chega = 1 - Math.pow(1 - e, 4);
-    eixo.rotation.y = (quieto ? -0.28 : Math.sin(tempo * 0.55) * 0.5) + (chega - 1) * 5.2 + arrasto + mouse.x * 0.35 + (quieto ? 0 : (rolagem - 0.5) * 0.9);
-    eixo.rotation.x = (quieto ? 0.1 : Math.sin(tempo * 0.43 + 1) * 0.08) + mouse.y * 0.22;
-    inclina.position.y = quieto ? 0 : Math.sin(tempo * 0.9) * 0.05;
-    inclina.scale.setScalar(0.72 + 0.28 * chega);
-    cena.environmentRotation.y = quieto ? 0.3 : Math.sin(tempo * 0.35) * 0.9;
+    // Giro leve e contínuo: uma volta a cada 24 segundos. Para só enquanto a pessoa segura a peça.
+    if (!parado && pegou === null) giro += dt * VELOCIDADE;
+    eixo.rotation.y = -0.28 + giro + arrasto;
+    eixo.rotation.x = 0.1 + mouse.y * 0.12;
+    cena.environmentRotation.y = 0.3;
     renderer.render(cena, camera);
   }
 
@@ -411,7 +403,6 @@ export function iniciar(el, { parado = false, calmo = false } = {}) {
   for (const fim of ["pointerup", "pointercancel"]) tela.addEventListener(fim, () => (pegou = null));
   if (!calmo && matchMedia("(hover:hover)").matches)
     addEventListener("pointermove", (ev) => {
-      alvo.x = (ev.clientX / innerWidth) * 2 - 1;
       alvo.y = (ev.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
 

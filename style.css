@@ -275,7 +275,7 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .guarantee-sec{padding-bottom:60px}
 .guarantee{display:grid;grid-template-columns:190px 1fr;gap:44px;align-items:center;width:min(860px,100% - 40px);margin:0 auto}
 .guarantee .lead{margin-top:14px}
-.guarantee .selo{width:100%;height:auto}
+.guarantee svg text{font-variant-numeric:lining-nums}
 .steps-sec{padding-top:20px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .steps li{background:var(--cream);border-radius:var(--radius);padding:26px}
@@ -367,7 +367,7 @@ footer p{max-width:78ch}
   .who li{padding:20px 22px}
   .offer-body{padding:20px 20px 26px}
   .guarantee{grid-template-columns:1fr;gap:26px;text-align:center}
-  .guarantee .selo{width:170px;margin:0 auto}
+  .guarantee svg{width:150px;margin:0 auto}
   .rates li{padding:14px 18px}
   .calc{padding:24px 20px}
   .earn-top,.earn-note{padding-inline:20px}
