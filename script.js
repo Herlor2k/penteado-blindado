@@ -116,7 +116,7 @@ const slotIO = new IntersectionObserver(
     entries.forEach((en) => {
       if (!en.isIntersecting || en.target.dataset.pedida) return;
       // Na galeria que arrasta para o lado, carrega todas as fotos juntas.
-      const galeria = en.target.closest(".places");
+      const galeria = en.target.closest(".places, .galeria");
       (galeria ? galeria.querySelectorAll(".slot") : [en.target]).forEach((s) => {
         s.dataset.pedida = "1";
         slotIO.unobserve(s);
@@ -152,36 +152,153 @@ tabs.forEach((t, i) => {
   });
 });
 
-/* ---------- Consulta rápida (demonstração, tirada das páginas de correção do Guia 1) ---------- */
-const ANSWERS = [
-  [
-    "Olhe o centro do coque. Se ele ficou no lugar, o problema é só a ponta da torção.",
-    "Confira se o grampo pegou cabelo firme junto ao elástico, e não só a torção.",
-    "Com o apoio firme, teste textura apenas na parte interna e repita o giro da cabeça.",
-  ],
-  [
-    "Sustente o peso com a mão. Mais spray não redistribui o peso do comprimento.",
-    "Divida o comprimento em duas bases próximas na nuca, cada uma com o seu elástico.",
-    "Solte metade por vez e veja se a união desce antes de fechar o desenho.",
-  ],
-  [
-    "Olhe de frente e dos dois perfis para ver quanto da peça aparece.",
-    "Diminua o enchimento ou redistribua a camada de cabelo que cobre a estrutura.",
-    "Se ainda aparecer, reserve mais cabelo liso na superfície para cobrir.",
-  ],
-];
-const askBtns = [...document.querySelectorAll(".ask button")];
-const answerList = document.querySelector("[data-answer]");
-askBtns.forEach((b, i) =>
+/* ---------- 1. Tipos de cabelo ----------
+   As mechas são desenhadas aqui: amp = largura da curva, voltas = quantas curvas. */
+const FIOS = {
+  liso: {
+    amp: 2, voltas: 1,
+    olhe: "Poucas curvas ao longo do fio. Uma mecha pode escorregar sobre a outra.",
+    dica: "Antes de prender, teste se a mecha desliza.",
+  },
+  ondulado: {
+    amp: 11, voltas: 3,
+    olhe: "Curvas em forma de S, mais abertas ou mais fechadas.",
+    dica: "Escolha a onda que vai aparecer e prenda sem esticar.",
+  },
+  cacheado: {
+    amp: 13, voltas: 7, espiral: 1.5,
+    olhe: "Espirais de tamanhos variados.",
+    dica: "Separe as mechas pelos espaços que já existem entre os cachos.",
+  },
+  crespo: {
+    amp: 7, voltas: 25, espiral: 0.5,
+    olhe: "Curvas bem fechadas ou em zigue-zague.",
+    dica: "Trabalhe em porções pequenas, sem puxar a frente.",
+  },
+};
+const mecha = document.querySelector(".mecha");
+function desenhaFio(nome) {
+  const f = FIOS[nome];
+  const tons = ["#4a2a1c", "#6f4128", "#8d5836", "#5a3321", "#a06a43"];
+  mecha.innerHTML = tons
+    .map((cor, n) => {
+      const y0 = 33 + n * 26;
+      const total = f.voltas * 24;
+      let d = "";
+      for (let i = 0; i <= total; i++) {
+        const t = i / total;
+        const ang = t * f.voltas * Math.PI * 2 + n * 0.5;
+        const y = y0 + Math.sin(ang) * f.amp;
+        const x = 22 + t * 356 + (f.espiral ? Math.cos(ang) * f.amp * f.espiral : 0);
+        d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      return `<path d="${d}" stroke="${cor}" pathLength="1"/>`;
+    })
+    .join("");
+  document.querySelector("[data-fio-o]").textContent = f.olhe;
+  document.querySelector("[data-fio-dica]").innerHTML = `<b>Na hora de pentear:</b> ${f.dica}`;
+}
+const fioBtns = [...document.querySelectorAll("[data-fio]")];
+fioBtns.forEach((b) =>
   b.addEventListener("click", () => {
-    askBtns.forEach((x) => x.setAttribute("aria-pressed", x === b));
-    answerList.replaceChildren(
-      ...ANSWERS[i].map((t) => {
-        const li = document.createElement("li");
-        li.textContent = t;
-        return li;
-      })
-    );
+    fioBtns.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    desenhaFio(b.dataset.fio);
+  })
+);
+desenhaFio("liso");
+
+/* ---------- 2. Coque em 4 etapas ---------- */
+const passos = [...document.querySelectorAll("[data-passo]")];
+const volta = document.querySelector("[data-volta]");
+const avanca = document.querySelector("[data-avanca]");
+let passo = 0;
+function mostraPasso(n) {
+  passo = n;
+  passos.forEach((p, i) => (p.hidden = i !== n));
+  document.querySelector("[data-conta]").textContent = `${n + 1} de ${passos.length}`;
+  volta.disabled = n === 0;
+  avanca.textContent = n === passos.length - 1 ? "Ver de novo" : "Próxima etapa";
+}
+volta.addEventListener("click", () => {
+  mostraPasso(passo - 1);
+  if (volta.disabled) avanca.focus();
+});
+avanca.addEventListener("click", () => mostraPasso((passo + 1) % passos.length));
+
+/* ---------- 3. Situações (respostas tiradas dos guias) ---------- */
+const QUIZ = [
+  {
+    q: "A cliente virou a cabeça e uma mecha do coque se abriu. O que você faz primeiro?",
+    op: ["Passo bastante spray", "Olho se o centro do coque saiu do lugar", "Desmancho e começo de novo"],
+    certa: 1,
+    porque: "Se o centro ficou firme, só a ponta da mecha soltou. Basta prender essa ponta de novo junto ao elástico.",
+  },
+  {
+    q: "O penteado ficou lindo na foto, mas a cliente diz que está apertado. E agora?",
+    op: ["Alivio a pressão antes de continuar", "Digo que logo ela se acostuma", "Tiro mais uma foto"],
+    certa: 0,
+    porque: "O conforto vem antes da foto. Apoie o peso do cabelo com a mão, solte o que está puxando e prenda de novo.",
+  },
+  {
+    q: "A cliente tem muito cabelo, e a nuca continua úmida. O que você faz?",
+    op: ["Aumento o calor do secador", "Prendo assim mesmo", "Separo camadas menores e seco por dentro"],
+    certa: 2,
+    porque: "Com camadas menores, o ar chega à parte de dentro sem você precisar insistir no calor.",
+  },
+];
+const quizQ = document.querySelector("[data-quiz-q]");
+const quizOp = document.querySelector("[data-quiz-op]");
+const quizR = document.querySelector("[data-quiz-r]");
+function mostraQuiz(n, foco) {
+  const item = QUIZ[n];
+  document.querySelector("[data-quiz-n]").textContent = `Situação ${n + 1} de ${QUIZ.length}`;
+  quizQ.textContent = item.q;
+  quizR.replaceChildren();
+  quizOp.replaceChildren(
+    ...item.op.map((texto, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = texto;
+      b.addEventListener("click", () => {
+        const acertou = i === item.certa;
+        [...quizOp.children].forEach((x, k) => {
+          x.disabled = true;
+          if (k === item.certa) x.classList.add("certa");
+          else if (k === i) x.classList.add("errada");
+        });
+        const p = document.createElement("p");
+        const forte = document.createElement("b");
+        forte.textContent = acertou ? "Isso mesmo. " : "Ainda não, e tudo bem. ";
+        p.append(forte, item.porque);
+        const prox = document.createElement("button");
+        prox.type = "button";
+        prox.className = "prox";
+        prox.textContent = n === QUIZ.length - 1 ? "Recomeçar" : "Próxima situação";
+        prox.addEventListener("click", () => mostraQuiz((n + 1) % QUIZ.length, true));
+        quizR.replaceChildren(p, prox);
+        prox.focus({ preventScroll: true });
+      });
+      return b;
+    })
+  );
+  if (foco) quizOp.firstElementChild.focus({ preventScroll: true });
+}
+mostraQuiz(0);
+
+/* ---------- Filtro dos 10 penteados ---------- */
+const filtros = [...document.querySelectorAll("[data-filtro]")];
+const galeria = document.querySelector(".galeria");
+filtros.forEach((b) =>
+  b.addEventListener("click", () => {
+    filtros.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const tag = b.dataset.filtro;
+    let n = 0;
+    [...galeria.children].forEach((li) => {
+      li.hidden = Boolean(tag) && !li.dataset.tags.split(" ").includes(tag);
+      if (!li.hidden) n++;
+    });
+    galeria.scrollLeft = 0;
+    document.querySelector("[data-filtro-n]").textContent = `${n} penteados`;
   })
 );
 

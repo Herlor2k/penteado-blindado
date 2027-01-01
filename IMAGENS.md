@@ -2,26 +2,39 @@
 
 Salve cada imagem na pasta `img/` com o nome exato abaixo, em `.webp`, `.png` ou `.jpg`. A página encontra sozinha. Enquanto a imagem não existe, aparece um quadro tracejado com esta descrição.
 
-Os depoimentos (10 a 13) ficam escondidos até existir o primeiro print real.
+As imagens 03 a 06 e 16 a 25 já existem dentro do Guia 2: basta recortar a foto da página indicada (o número impresso no rodapé).
+
+Os depoimentos (11 a 14) ficam escondidos até existir o primeiro print real.
 
 | Arquivo | Tamanho (px) | O que deve ter |
 |---|---|---|
-| `01-hero` | 1200 × 1080 | Mockup dos 3 guias e do bônus no celular, no tablet e no computador, com a capa do Guia 1 (coque baixo de costas) em destaque. Fundo transparente. |
-| `20-destaque-3d` | 640 × 640 | Grampo U dourado em 3D, inclinado, com sombra suave. PNG com fundo transparente. |
-| `02-pagina-coque-baixo` | 800 × 1130 | Página do Guia 2: abertura do Coque baixo com torções (p. 11), com a foto do resultado, o nível e o mapa da divisão |
-| `03-pagina-ficha-rapida` | 800 × 1130 | Página do Guia 2: ficha rápida do coque baixo (p. 14), com a sequência, o teste e as correções |
-| `04-pagina-ficha-prova` | 800 × 1130 | Página do Guia 1: “Meu plano para a prova” (p. 09), a ficha de atendimento com o desenho dos apoios |
-| `05-pagina-peso` | 800 × 1130 | Página do Guia 1: “Quando o comprimento puxa o coque” (p. 28), sobre a distribuição do peso |
-| `06-treino` | 800 × 1200 | Foto: cabeça de treino na bancada, com grampos e pente de cauda, e o guia aberto no tablet ao lado |
-| `07-salao` | 800 × 1200 | Foto: celular com o guia aberto apoiado no balcão do salão, cadeira e espelho ao fundo |
-| `08-camarim` | 800 × 1200 | Foto: penteadista consultando o celular no camarim, com a noiva de costas e o véu pendurado |
-| `09-casa-noite` | 800 × 1200 | Foto: ficha da prova impressa numa prancheta, à noite, com o notebook aberto no guia |
-| `10-depoimento-1` | 900 × 1600 | Print real de depoimento (1) |
-| `11-depoimento-2` | 900 × 1600 | Print real de depoimento (2) |
-| `12-depoimento-3` | 900 × 1600 | Print real de depoimento (3) |
-| `13-depoimento-4` | 900 × 1600 | Print real de depoimento (4) |
-| `14-penteadista-noiva` | 1400 × 933 | Foto: penteadista sorrindo enquanto ajusta o véu de uma noiva com coque baixo, luz de janela |
-| `15-modulos` | 1536 × 1024 | Mapa do conteúdo, deitado. Guia 1, A Ciência da Base Blindada: 4 módulos (Leitura do cabelo, Preparo e secagem, Modelagem e ancoragem, Acabamento e prova). Guia 2: os 10 penteados (coque baixo com torções, coque alto estruturado, coque despojado com fios soltos, semipreso com ondas, rabo alto com volume, trança lateral embutida, ondas soltas marcadas, véu e grinalda, cabelo curto, cabelo ondulado). Guia 3: Socorro no Evento. Bônus: Portfólio no Celular. |
-| `15-modulos-celular` | 1024 × 1536 | O mesmo mapa do conteúdo em pé, para o celular: Guia 1 (4 módulos), Guia 2 (10 penteados), Guia 3 (Socorro no Evento) e Bônus (Portfólio no Celular). |
-| `18-bonus-portfolio` | 800 × 1000 | Mockup do bônus Portfólio no Celular: capa do PDF ao lado de um celular mostrando um perfil com fotos de penteados. Fundo transparente. |
-| `19-oferta-completa` | 1200 × 800 | Mockup só dos 3 guias e do bônus, lado a lado, em formato de livro. Fundo transparente. |
+| `01-hero` | 1200 × 1080 | Mockup dos 4 materiais no celular, no tablet e no computador, com a capa de A Ciência da Base Blindada em destaque. Fundo transparente. |
+| `02-grampo-3d` | 640 × 640 | Grampo U dourado em 3D, inclinado, com sombra suave. PNG com fundo transparente. |
+| `03-coque-divida` | 1200 × 700 | A foto do passo 01 do coque baixo (Guia 2, página 12) |
+| `04-coque-prenda` | 1200 × 700 | A foto do passo 02 do coque baixo (Guia 2, página 12) |
+| `05-coque-torca` | 1200 × 700 | A foto do passo 03 do coque baixo (Guia 2, página 12) |
+| `06-coque-feche` | 1200 × 700 | A foto do coque baixo pronto (Guia 2, página 11) |
+| `07-trabalho-salao` | 800 × 1200 | Foto: penteadista jovem penteando uma cliente num salão pequeno e claro, as duas de frente para o espelho |
+| `08-trabalho-casa` | 800 × 1200 | Foto: penteadista na sala da casa da cliente, com uma maleta de pentes e grampos aberta sobre a mesa |
+| `09-trabalho-noiva` | 800 × 1200 | Foto: noiva de roupão sentada perto da janela, com a penteadista colocando o último grampo no coque |
+| `10-trabalho-festa` | 800 × 1200 | Foto: grupo de formandas com penteados prontos, rindo, e a penteadista terminando a última |
+| `11-depoimento-1` | 900 × 1600 | Print real de depoimento (1) |
+| `12-depoimento-2` | 900 × 1600 | Print real de depoimento (2) |
+| `13-depoimento-3` | 900 × 1600 | Print real de depoimento (3) |
+| `14-depoimento-4` | 900 × 1600 | Print real de depoimento (4) |
+| `15-primeira-cliente` | 1400 × 933 | Foto: penteadista iniciante sorrindo atrás da cliente, que vê o penteado pronto no espelho e se emociona. Luz de janela. |
+| `16-coque-baixo` | 1200 × 675 | A foto de abertura do penteado “Coque baixo com torções” (Guia 2, página 11) |
+| `17-semipreso` | 1200 × 675 | A foto de abertura do penteado “Semipreso com ondas” (Guia 2, página 25) |
+| `18-rabo-alto` | 1200 × 675 | A foto de abertura do penteado “Rabo alto com volume” (Guia 2, página 31) |
+| `19-ondas-soltas` | 1200 × 675 | A foto de abertura do penteado “Ondas soltas marcadas” (Guia 2, página 41) |
+| `20-tranca-lateral` | 1200 × 675 | A foto de abertura do penteado “Trança lateral embutida” (Guia 2, página 35) |
+| `21-cabelo-curto` | 1200 × 675 | A foto de abertura do penteado “Penteado para cabelo curto” (Guia 2, página 51) |
+| `22-coque-despojado` | 1200 × 675 | A foto de abertura do penteado “Coque despojado com fios soltos” (Guia 2, página 21) |
+| `23-cabelo-ondulado` | 1200 × 675 | A foto de abertura do penteado “Penteado para cabelo ondulado” (Guia 2, página 55) |
+| `24-coque-alto` | 1200 × 675 | A foto de abertura do penteado “Coque alto estruturado” (Guia 2, página 15) |
+| `25-veu-grinalda` | 1200 × 675 | A foto de abertura do penteado “Penteado com véu e grinalda” (Guia 2, página 45) |
+| `26-base` | 900 × 1000 | Mockup do PDF A Ciência da Base Blindada: capa na frente e a página “Meu plano para a prova” (página 9) atrás. Fundo transparente. |
+| `27-dez-penteados` | 900 × 1000 | Mockup do PDF 10 Penteados Profissionais: capa na frente e a página de passos do coque baixo (página 12) atrás. Fundo transparente. |
+| `28-sos` | 900 × 1000 | Mockup do PDF SOS Penteados — Manual de Emergências: capa na frente, aberto em um celular ao lado de grampos e elásticos. Fundo transparente. |
+| `29-bonus-portfolio` | 800 × 1000 | Mockup do bônus Portfólio de Impacto — Da Foto ao Agendamento: capa do PDF ao lado de um celular com um perfil cheio de fotos de penteados. Fundo transparente. |
+| `30-oferta-completa` | 1200 × 800 | Mockup das 4 capas lado a lado, em formato de livro: Base Blindada, 10 Penteados, SOS Penteados e Portfólio de Impacto. Fundo transparente. |
