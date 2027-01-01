@@ -152,62 +152,28 @@ tabs.forEach((t, i) => {
   });
 });
 
-/* ---------- 1. Tipos de cabelo ----------
-   As mechas são desenhadas aqui: amp = largura da curva, voltas = quantas curvas. */
+/* ---------- 1. Tipos de cabelo ---------- */
 const FIOS = {
-  liso: {
-    amp: 2, voltas: 1,
-    olhe: "Poucas curvas ao longo do fio. Uma mecha pode escorregar sobre a outra.",
-    dica: "Antes de prender, teste se a mecha desliza.",
-  },
-  ondulado: {
-    amp: 11, voltas: 3,
-    olhe: "Curvas em forma de S, mais abertas ou mais fechadas.",
-    dica: "Escolha a onda que vai aparecer e prenda sem esticar.",
-  },
-  cacheado: {
-    amp: 13, voltas: 7, espiral: 1.5,
-    olhe: "Espirais de tamanhos variados.",
-    dica: "Separe as mechas pelos espaços que já existem entre os cachos.",
-  },
-  crespo: {
-    amp: 7, voltas: 25, espiral: 0.5,
-    olhe: "Curvas bem fechadas ou em zigue-zague.",
-    dica: "Trabalhe em porções pequenas, sem puxar a frente.",
-  },
+  liso: ["Poucas curvas ao longo do fio. Uma mecha pode escorregar sobre a outra.", "Antes de prender, teste se a mecha desliza."],
+  ondulado: ["Curvas em forma de S, mais abertas ou mais fechadas.", "Escolha a onda que vai aparecer e prenda sem esticar."],
+  cacheado: ["Espirais de tamanhos variados.", "Separe as mechas pelos espaços que já existem entre os cachos."],
+  crespo: ["Curvas bem fechadas ou em zigue-zague.", "Trabalhe em porções pequenas, sem puxar a frente."],
 };
-const mecha = document.querySelector(".mecha");
-function desenhaFio(nome) {
-  const f = FIOS[nome];
-  const tons = ["#4a2a1c", "#6f4128", "#8d5836", "#5a3321", "#a06a43"];
-  mecha.innerHTML = tons
-    .map((cor, n) => {
-      const y0 = 33 + n * 26;
-      const total = f.voltas * 24;
-      let d = "";
-      for (let i = 0; i <= total; i++) {
-        const t = i / total;
-        const ang = t * f.voltas * Math.PI * 2 + n * 0.5;
-        const y = y0 + Math.sin(ang) * f.amp;
-        const x = 22 + t * 356 + (f.espiral ? Math.cos(ang) * f.amp * f.espiral : 0);
-        d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-      }
-      return `<path d="${d}" stroke="${cor}" pathLength="1"/>`;
-    })
-    .join("");
-  document.querySelector("[data-fio-o]").textContent = f.olhe;
-  document.querySelector("[data-fio-dica]").innerHTML = `<b>Na hora de pentear:</b> ${f.dica}`;
+function mostraFio(nome) {
+  const [olhe, dica] = FIOS[nome];
+  document.querySelectorAll("[data-foto]").forEach((f) => (f.hidden = f.dataset.foto !== nome));
+  document.querySelector("[data-fio-o]").textContent = olhe;
+  document.querySelector("[data-fio-dica]").innerHTML = `<b>Na hora de pentear:</b> ${dica}`;
 }
 const fioBtns = [...document.querySelectorAll("[data-fio]")];
 fioBtns.forEach((b) =>
   b.addEventListener("click", () => {
     fioBtns.forEach((x) => x.setAttribute("aria-pressed", x === b));
-    desenhaFio(b.dataset.fio);
+    mostraFio(b.dataset.fio);
   })
 );
-desenhaFio("liso");
 
-/* ---------- 2. Coque em 4 etapas ---------- */
+/* ---------- 2. Coque em etapas ---------- */
 const passos = [...document.querySelectorAll("[data-passo]")];
 const volta = document.querySelector("[data-volta]");
 const avanca = document.querySelector("[data-avanca]");
@@ -326,3 +292,44 @@ const stickyIO = new IntersectionObserver((entries) => {
   sticky.classList.toggle("on", seen.size === 0);
 });
 document.querySelectorAll(".hero, #oferta, main .btn").forEach((el) => stickyIO.observe(el));
+
+/* ---------- Ampliar as páginas do guia ---------- */
+const zoom = document.querySelector(".zoom");
+document.querySelectorAll("[data-zoom]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const img = zoom.querySelector("img");
+    img.src = b.dataset.zoom;
+    img.alt = b.querySelector("img").alt;
+    zoom.showModal();
+    zoom.querySelector("div").scrollTop = 0;
+  })
+);
+// Fecha no X ou tocando fora da página.
+zoom.addEventListener("click", (e) => e.target.closest("img") || zoom.close());
+
+/* ---------- Grampo 3D ----------
+   Só baixa depois que a página carregou. Sem placa de vídeo ou com economia de dados,
+   fica a imagem parada. Com "reduzir movimento" ligado, ele só gira quando a pessoa arrasta. */
+function pode3d() {
+  if (navigator.connection?.saveData) return false;
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+function abreGrampo() {
+  const el = document.querySelector("[data-cena]");
+  if (!pode3d()) return;
+  new IntersectionObserver(
+    ([en], io) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      import("./3d/grampo.js").then((m) => m.iniciar(el, { calmo: matchMedia("(prefers-reduced-motion: reduce)").matches })).catch((e) => console.warn("O grampo 3D não abriu:", e));
+    },
+    { rootMargin: "500px" }
+  ).observe(el);
+}
+document.readyState === "complete" ? abreGrampo() : addEventListener("load", abreGrampo, { once: true });

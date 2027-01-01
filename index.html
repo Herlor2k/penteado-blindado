@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/01-hero.webp" type="image/webp">
 <!-- Meta Pixel: coloque o seu ID em script.js (CONFIG.pixel). Sem ID, nada é carregado. -->
 </head>
 <body>
@@ -40,8 +41,8 @@
   </div>
 </section>
 
-<!-- 2. PEÇA 3D NA DIVISA: imagem de fundo transparente que fica no meio da passagem entre o topo e a próxima seção -->
-<div class="chave" aria-hidden="true"><div class="slot contain round" style="--ar:1/1" data-img="02-grampo-3d" data-label="Grampo U dourado em 3D, inclinado, com sombra suave. PNG com fundo transparente." data-size="640 × 640" data-alt=""></div></div>
+<!-- 2. GRAMPO 3D NA DIVISA: a imagem aparece até o 3D ficar pronto, e continua nos aparelhos sem 3D. A cena está em 3d/grampo.src.js -->
+<div class="chave" aria-hidden="true"><div data-cena><img src="img/02-grampo-3d.webp" alt="" width="900" height="900" decoding="async"></div></div>
 
 <!-- 3. EXPERIMENTE -->
 <section class="ice cut">
@@ -65,7 +66,12 @@
           <button type="button" aria-pressed="false" data-fio="cacheado">Cacheado</button>
           <button type="button" aria-pressed="false" data-fio="crespo">Crespo</button>
         </div>
-        <svg class="mecha" viewBox="0 0 400 170" aria-hidden="true"></svg>
+        <div class="fio-foto">
+          <img src="img/fio-liso.webp" alt="Cabelo liso, visto de costas" width="716" height="535" decoding="async" data-foto="liso">
+          <img src="img/fio-ondulado.webp" alt="Cabelo ondulado, visto de costas" width="716" height="535" decoding="async" hidden data-foto="ondulado">
+          <img src="img/fio-cacheado.webp" alt="Cabelo cacheado, visto de costas" width="716" height="535" decoding="async" hidden data-foto="cacheado">
+          <img src="img/fio-crespo.webp" alt="Cabelo crespo, visto de costas" width="716" height="535" decoding="async" hidden data-foto="crespo">
+        </div>
         <div class="fio-txt" aria-live="polite"><p data-fio-o>Poucas curvas ao longo do fio. Uma mecha pode escorregar sobre a outra.</p><p data-fio-dica><b>Na hora de pentear:</b> Antes de prender, teste se a mecha desliza.</p></div>
       </div>
       <div>
@@ -81,16 +87,17 @@
 
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
       <div class="quick passo">
-        <p>Coque baixo com torções, em 4 etapas:</p>
+        <p>Coque baixo com torções, passo a passo:</p>
         <ol class="passos" aria-live="polite">
-          <li data-passo><div class="slot" style="--ar:12/7" data-img="03-coque-divida" data-label="A foto do passo 01 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 1: divida"></div><h4>1. Divida</h4><p>Separe uma faixa de cabelo de cada lado, da têmpora até atrás da orelha. Segure cada uma com uma presilha.</p></li>
-          <li data-passo hidden><div class="slot" style="--ar:12/7" data-img="04-coque-prenda" data-label="A foto do passo 02 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 2: prenda"></div><h4>2. Prenda</h4><p>Junte o resto logo acima da nuca e coloque o elástico. Solte a mão aos poucos para ver se ele segura.</p></li>
-          <li data-passo hidden><div class="slot" style="--ar:12/7" data-img="05-coque-torca" data-label="A foto do passo 03 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 3: torça"></div><h4>3. Torça</h4><p>Gire cada faixa para trás, até a nuca. Prenda a ponta com um grampo junto ao elástico.</p></li>
-          <li data-passo hidden><div class="slot" style="--ar:12/7" data-img="06-coque-feche" data-label="A foto do coque baixo pronto (Guia 2, página 11)" data-size="1200 × 700" data-alt="Coque baixo, etapa 4: feche"></div><h4>4. Feche</h4><p>Enrole o comprimento em volta do elástico e esconda a ponta. Acerte a borda com um grampo em U.</p></li>
+          <li data-passo><div class="slot" style="--ar:502/297" data-img="03-coque-divida" data-label="A foto do passo 01 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 1: divida"></div><h4>1. Divida</h4><p>Separe uma faixa de cabelo de cada lado, da têmpora até atrás da orelha. Segure cada uma com uma presilha.</p></li>
+          <li data-passo hidden><div class="slot" style="--ar:502/297" data-img="04-coque-prenda" data-label="A foto do passo 02 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 2: prenda"></div><h4>2. Prenda</h4><p>Junte o resto logo acima da nuca e coloque o elástico. Solte a mão aos poucos para ver se ele segura.</p></li>
+          <li data-passo hidden><div class="slot" style="--ar:502/297" data-img="05-coque-torca" data-label="A foto do passo 03 do coque baixo (Guia 2, página 12)" data-size="1200 × 700" data-alt="Coque baixo, etapa 3: torça"></div><h4>3. Torça</h4><p>Gire cada faixa para trás, até a nuca. Prenda a ponta com um grampo junto ao elástico.</p></li>
+          <li data-passo hidden><div class="slot" style="--ar:502/297" data-img="06-coque-feche" data-label="A foto do passo 06 do coque baixo (Guia 2, página 13)" data-size="1200 × 700" data-alt="Coque baixo, etapa 4: feche"></div><h4>4. Feche</h4><p>Enrole o comprimento em volta do elástico e esconda a ponta. Acerte a borda com um grampo em U.</p></li>
+          <li data-passo hidden><div class="slot" style="--ar:502/297" data-img="06-coque-pronto" data-label="A foto do coque baixo pronto (Guia 2, página 11)" data-size="1200 × 700" data-alt="Coque baixo com torções pronto, visto de costas"></div><h4>Pronto!</h4><p>Solte as mãos e veja se tudo fica no lugar. Este é um dos quatro penteados para começar.</p></li>
         </ol>
         <div class="passo-nav">
           <button type="button" data-volta disabled>Voltar</button>
-          <span data-conta>1 de 4</span>
+          <span data-conta>1 de 5</span>
           <button type="button" data-avanca>Próxima etapa</button>
         </div>
       </div>
@@ -133,10 +140,10 @@
       <p class="lead">Você não precisa montar um salão para começar. Veja onde esse serviço acontece.</p>
     </div>
     <ul class="places">
-      <li><div class="slot" style="--ar:2/3" data-img="07-trabalho-salao" data-label="Foto: penteadista jovem penteando uma cliente num salão pequeno e claro, as duas de frente para o espelho" data-size="800 × 1200" data-alt="Penteadista atendendo em um salão"></div><p>No salão, com horário marcado</p></li>
-      <li><div class="slot" style="--ar:2/3" data-img="08-trabalho-casa" data-label="Foto: penteadista na sala da casa da cliente, com uma maleta de pentes e grampos aberta sobre a mesa" data-size="800 × 1200" data-alt="Penteadista atendendo na casa da cliente"></div><p>Na casa da cliente, com a sua maleta</p></li>
-      <li><div class="slot" style="--ar:2/3" data-img="09-trabalho-noiva" data-label="Foto: noiva de roupão sentada perto da janela, com a penteadista colocando o último grampo no coque" data-size="800 × 1200" data-alt="Penteadista arrumando uma noiva"></div><p>No dia da noiva, antes da cerimônia</p></li>
-      <li><div class="slot" style="--ar:2/3" data-img="10-trabalho-festa" data-label="Foto: grupo de formandas com penteados prontos, rindo, e a penteadista terminando a última" data-size="800 × 1200" data-alt="Penteadista atendendo um grupo de formandas"></div><p>Em formaturas, festas e ensaios de fotos</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="07-trabalho-salao" data-label="Foto: penteadista jovem penteando uma cliente num salão pequeno e claro, as duas de frente para o espelho" data-size="800 × 1200" data-alt="Cliente no salão, de costas, com o cabelo sendo secado em camadas"></div><p>No salão, com horário marcado</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="08-trabalho-casa" data-label="Foto: penteadista na sala da casa da cliente, com uma maleta de pentes e grampos aberta sobre a mesa" data-size="800 × 1200" data-alt="Kit de penteado: toalha, pente de cauda, escova, presilhas, grampos e elásticos"></div><p>Na casa da cliente, com a sua maleta</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="09-trabalho-noiva" data-label="Foto: noiva de roupão sentada perto da janela, com a penteadista colocando o último grampo no coque" data-size="800 × 1200" data-alt="Noiva de costas com coque baixo e véu"></div><p>No dia da noiva, antes da cerimônia</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="10-trabalho-festa" data-label="Foto: grupo de formandas com penteados prontos, rindo, e a penteadista terminando a última" data-size="800 × 1200" data-alt="Mulher de perfil com coque baixo e brinco de pérola, pronta para uma festa"></div><p>Em formaturas, festas e ensaios de fotos</p></li>
     </ul>
   </div>
 </section>
@@ -164,7 +171,7 @@
       <h2>Toda penteadista já fez <em>o primeiro coque torto</em></h2>
       <p class="lead">O começo é assim mesmo. Você erra em uma cabeça de treino, descobre o que soltou e faz de novo. Quando a primeira cliente sentar na cadeira, a sua mão já conhece o caminho.</p>
     </div>
-    <div class="slot" style="--ar:3/2" data-img="15-primeira-cliente" data-label="Foto: penteadista iniciante sorrindo atrás da cliente, que vê o penteado pronto no espelho e se emociona. Luz de janela." data-size="1400 × 933" data-alt="Cliente vendo o penteado pronto no espelho, ao lado da penteadista"></div>
+    <div class="slot" style="--ar:900/509" data-img="15-primeiro-treino" data-label="Foto: mãos treinando um penteado em uma cabeça de treino" data-size="1400 × 933" data-alt="Mãos prendendo o cabelo de uma cabeça de treino, com grampos e sprays sobre a mesa"></div>
     <p class="cta"><a class="btn" href="#oferta">Quero fazer o meu primeiro</a></p>
   </div>
 </section>
@@ -185,16 +192,16 @@
     </div>
     <p class="sr" data-filtro-n aria-live="polite"></p>
     <ul class="galeria">
-      <li data-tags="noiva madrinha iniciante"><div class="slot" style="--ar:16/9" data-img="16-coque-baixo" data-label="A foto de abertura do penteado “Coque baixo com torções” (Guia 2, página 11)" data-size="1200 × 675" data-alt="Coque baixo com torções"></div><div><h3>Coque baixo com torções</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>40 a 50 min<br>Noiva e madrinha</p></div></li>
-      <li data-tags="madrinha festa iniciante"><div class="slot" style="--ar:16/9" data-img="17-semipreso" data-label="A foto de abertura do penteado “Semipreso com ondas” (Guia 2, página 25)" data-size="1200 × 675" data-alt="Semipreso com ondas"></div><div><h3>Semipreso com ondas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>35 a 45 min<br>Madrinha e formatura</p></div></li>
-      <li data-tags="festa iniciante"><div class="slot" style="--ar:16/9" data-img="18-rabo-alto" data-label="A foto de abertura do penteado “Rabo alto com volume” (Guia 2, página 31)" data-size="1200 × 675" data-alt="Rabo alto com volume"></div><div><h3>Rabo alto com volume</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>25 a 35 min<br>Formatura e festa</p></div></li>
-      <li data-tags="festa iniciante"><div class="slot" style="--ar:16/9" data-img="19-ondas-soltas" data-label="A foto de abertura do penteado “Ondas soltas marcadas” (Guia 2, página 41)" data-size="1200 × 675" data-alt="Ondas soltas marcadas"></div><div><h3>Ondas soltas marcadas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>30 a 45 min<br>Festa e ensaio de fotos</p></div></li>
-      <li data-tags="madrinha"><div class="slot" style="--ar:16/9" data-img="20-tranca-lateral" data-label="A foto de abertura do penteado “Trança lateral embutida” (Guia 2, página 35)" data-size="1200 × 675" data-alt="Trança lateral embutida"></div><div><h3>Trança lateral embutida</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Daminha e madrinha</p></div></li>
-      <li data-tags="festa"><div class="slot" style="--ar:16/9" data-img="21-cabelo-curto" data-label="A foto de abertura do penteado “Penteado para cabelo curto” (Guia 2, página 51)" data-size="1200 × 675" data-alt="Penteado para cabelo curto"></div><div><h3>Penteado para cabelo curto</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Eventos sociais</p></div></li>
-      <li data-tags="noiva"><div class="slot" style="--ar:16/9" data-img="22-coque-despojado" data-label="A foto de abertura do penteado “Coque despojado com fios soltos” (Guia 2, página 21)" data-size="1200 × 675" data-alt="Coque despojado com fios soltos"></div><div><h3>Coque despojado com fios soltos</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Casamento no campo ou na praia</p></div></li>
-      <li data-tags="noiva madrinha festa"><div class="slot" style="--ar:16/9" data-img="23-cabelo-ondulado" data-label="A foto de abertura do penteado “Penteado para cabelo ondulado” (Guia 2, página 55)" data-size="1200 × 675" data-alt="Penteado para cabelo ondulado"></div><div><h3>Penteado para cabelo ondulado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Noiva, madrinha e festa</p></div></li>
-      <li data-tags="noiva festa"><div class="slot" style="--ar:16/9" data-img="24-coque-alto" data-label="A foto de abertura do penteado “Coque alto estruturado” (Guia 2, página 15)" data-size="1200 × 675" data-alt="Coque alto estruturado"></div><div><h3>Coque alto estruturado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>50 a 60 min<br>Noiva e festa de gala</p></div></li>
-      <li data-tags="noiva"><div class="slot" style="--ar:16/9" data-img="25-veu-grinalda" data-label="A foto de abertura do penteado “Penteado com véu e grinalda” (Guia 2, página 45)" data-size="1200 × 675" data-alt="Penteado com véu e grinalda"></div><div><h3>Penteado com véu e grinalda</h3><p class="nivel n3"><i aria-hidden="true"></i>Avançado</p><p>60 a 75 min<br>Noiva</p></div></li>
+      <li data-tags="noiva madrinha iniciante"><div class="slot" style="--ar:502/297" data-img="16-coque-baixo" data-label="A foto de abertura do penteado “Coque baixo com torções” (Guia 2, página 11)" data-size="1200 × 675" data-alt="Coque baixo com torções"></div><div><h3>Coque baixo com torções</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>40 a 50 min<br>Noiva e madrinha</p></div></li>
+      <li data-tags="madrinha festa iniciante"><div class="slot" style="--ar:502/297" data-img="17-semipreso" data-label="A foto de abertura do penteado “Semipreso com ondas” (Guia 2, página 25)" data-size="1200 × 675" data-alt="Semipreso com ondas"></div><div><h3>Semipreso com ondas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>35 a 45 min<br>Madrinha e formatura</p></div></li>
+      <li data-tags="festa iniciante"><div class="slot" style="--ar:502/297" data-img="18-rabo-alto" data-label="A foto de abertura do penteado “Rabo alto com volume” (Guia 2, página 31)" data-size="1200 × 675" data-alt="Rabo alto com volume"></div><div><h3>Rabo alto com volume</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>25 a 35 min<br>Formatura e festa</p></div></li>
+      <li data-tags="festa iniciante"><div class="slot" style="--ar:502/297" data-img="19-ondas-soltas" data-label="A foto de abertura do penteado “Ondas soltas marcadas” (Guia 2, página 41)" data-size="1200 × 675" data-alt="Ondas soltas marcadas"></div><div><h3>Ondas soltas marcadas</h3><p class="nivel n1"><i aria-hidden="true"></i>Iniciante</p><p>30 a 45 min<br>Festa e ensaio de fotos</p></div></li>
+      <li data-tags="madrinha"><div class="slot" style="--ar:502/297" data-img="20-tranca-lateral" data-label="A foto de abertura do penteado “Trança lateral embutida” (Guia 2, página 35)" data-size="1200 × 675" data-alt="Trança lateral embutida"></div><div><h3>Trança lateral embutida</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Daminha e madrinha</p></div></li>
+      <li data-tags="festa"><div class="slot" style="--ar:502/297" data-img="21-cabelo-curto" data-label="A foto de abertura do penteado “Penteado para cabelo curto” (Guia 2, página 51)" data-size="1200 × 675" data-alt="Penteado para cabelo curto"></div><div><h3>Penteado para cabelo curto</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>30 a 40 min<br>Eventos sociais</p></div></li>
+      <li data-tags="noiva"><div class="slot" style="--ar:502/297" data-img="22-coque-despojado" data-label="A foto de abertura do penteado “Coque despojado com fios soltos” (Guia 2, página 21)" data-size="1200 × 675" data-alt="Coque despojado com fios soltos"></div><div><h3>Coque despojado com fios soltos</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Casamento no campo ou na praia</p></div></li>
+      <li data-tags="noiva madrinha festa"><div class="slot" style="--ar:502/297" data-img="23-cabelo-ondulado" data-label="A foto de abertura do penteado “Penteado para cabelo ondulado” (Guia 2, página 55)" data-size="1200 × 675" data-alt="Penteado para cabelo ondulado"></div><div><h3>Penteado para cabelo ondulado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>40 a 50 min<br>Noiva, madrinha e festa</p></div></li>
+      <li data-tags="noiva festa"><div class="slot" style="--ar:502/297" data-img="24-coque-alto" data-label="A foto de abertura do penteado “Coque alto estruturado” (Guia 2, página 15)" data-size="1200 × 675" data-alt="Coque alto estruturado"></div><div><h3>Coque alto estruturado</h3><p class="nivel n2"><i aria-hidden="true"></i>Intermediário</p><p>50 a 60 min<br>Noiva e festa de gala</p></div></li>
+      <li data-tags="noiva"><div class="slot" style="--ar:502/297" data-img="25-veu-grinalda" data-label="A foto de abertura do penteado “Penteado com véu e grinalda” (Guia 2, página 45)" data-size="1200 × 675" data-alt="Penteado com véu e grinalda"></div><div><h3>Penteado com véu e grinalda</h3><p class="nivel n3"><i aria-hidden="true"></i>Avançado</p><p>60 a 75 min<br>Noiva</p></div></li>
     </ul>
     <p class="mods-note">Os tempos são estimativas para treino. No começo, é normal demorar mais.</p>
   </div>
@@ -210,7 +217,17 @@
     <ul class="materiais">
       <li><div class="slot contain" style="--ar:9/10" data-img="26-base" data-label="Mockup do PDF A Ciência da Base Blindada: capa na frente e a página “Meu plano para a prova” (página 9) atrás. Fundo transparente." data-size="900 × 1000" data-alt="A Ciência da Base Blindada"></div><div><span class="tag">Entenda por que um penteado fica firme</span><h3>A Ciência da Base Blindada</h3><p>A base é a parte escondida que segura tudo. Aqui você aprende a conhecer o cabelo, escolher os produtos, usar os grampos e testar se ficou firme.</p><small>40 páginas</small></div></li>
       <li><div class="slot contain" style="--ar:9/10" data-img="27-dez-penteados" data-label="Mockup do PDF 10 Penteados Profissionais: capa na frente e a página de passos do coque baixo (página 12) atrás. Fundo transparente." data-size="900 × 1000" data-alt="10 Penteados Profissionais — Passo a Passo Ilustrado"></div><div><span class="tag">Monte cada penteado olhando as fotos</span><h3>10 Penteados Profissionais — Passo a Passo Ilustrado</h3><p>Você começa pelos penteados de nível iniciante e avança até o véu e a grinalda. Cada um tem 8 passos, um teste e as correções.</p><small>60 páginas</small></div></li>
-      <li><div class="slot contain" style="--ar:9/10" data-img="28-sos" data-label="Mockup do PDF SOS Penteados — Manual de Emergências: capa na frente, aberto em um celular ao lado de grampos e elásticos. Fundo transparente." data-size="900 × 1000" data-alt="SOS Penteados — Manual de Emergências"></div><div><span class="tag">Saiba o que fazer se algo soltar</span><h3>SOS Penteados — Manual de Emergências</h3><p>Mecha que caiu, coque que desceu, grampo que incomoda, véu que puxa. Um manual para consultar com calma no dia da festa.</p><small>Para o dia do evento</small></div></li>
+      <li><div class="slot" style="--ar:9/10" data-img="28-sos" data-label="Mockup do PDF SOS Penteados — Manual de Emergências: capa na frente, aberto em um celular ao lado de grampos e elásticos. Fundo transparente." data-size="900 × 1000" data-alt="Capa com foto de um penteado de noiva com flores e pérolas"></div><div><span class="tag">Saiba o que fazer se algo soltar</span><h3>SOS Penteados — Manual de Emergências</h3><p>Mecha que caiu, coque que desceu, grampo que incomoda, véu que puxa. Um manual para consultar com calma no dia da festa.</p><small>Para o dia do evento</small></div></li>
+    </ul>
+    <h3 class="sub">Veja algumas páginas por dentro</h3>
+    <p class="sub-p">Toque em uma página para ampliar.</p>
+    <ul class="paginas">
+      <li><button type="button" data-zoom="img/pagina-curvaturas.webp"><img src="img/pagina-curvaturas.webp" alt="Página do guia: os tipos de cabelo" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>Os tipos de cabelo</b>A Ciência da Base Blindada</p></li>
+      <li><button type="button" data-zoom="img/pagina-bancada.webp"><img src="img/pagina-bancada.webp" alt="Página do guia: o que separar" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>O que separar</b>A Ciência da Base Blindada</p></li>
+      <li><button type="button" data-zoom="img/pagina-grampo-u.webp"><img src="img/pagina-grampo-u.webp" alt="Página do guia: como usar o grampo u" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>Como usar o grampo U</b>A Ciência da Base Blindada</p></li>
+      <li><button type="button" data-zoom="img/pagina-passos.webp"><img src="img/pagina-passos.webp" alt="Página do guia: as etapas do coque" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>As etapas do coque</b>10 Penteados Profissionais</p></li>
+      <li><button type="button" data-zoom="img/pagina-ficha-rapida.webp"><img src="img/pagina-ficha-rapida.webp" alt="Página do guia: o teste e as correções" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>O teste e as correções</b>10 Penteados Profissionais</p></li>
+      <li><button type="button" data-zoom="img/pagina-veu-grinalda.webp"><img src="img/pagina-veu-grinalda.webp" alt="Página do guia: o penteado com véu" width="1000" height="1414" loading="lazy" decoding="async"></button><p><b>O penteado com véu</b>10 Penteados Profissionais</p></li>
     </ul>
     <p class="cta"><a class="btn" href="#oferta">Quero receber os guias</a></p>
   </div>
@@ -239,7 +256,7 @@
       <p class="lead">Fazer o penteado é metade do trabalho. A outra metade é aparecer para quem precisa dele.</p>
     </div>
     <div class="bonus">
-      <div class="slot contain" style="--ar:4/5" data-img="29-bonus-portfolio" data-label="Mockup do bônus Portfólio de Impacto — Da Foto ao Agendamento: capa do PDF ao lado de um celular com um perfil cheio de fotos de penteados. Fundo transparente." data-size="800 × 1000" data-alt="Bônus Portfólio de Impacto"></div>
+      <div class="slot" style="--ar:4/5" data-img="29-bonus-portfolio" data-label="Mockup do bônus Portfólio de Impacto — Da Foto ao Agendamento: capa do PDF ao lado de um celular com um perfil cheio de fotos de penteados. Fundo transparente." data-size="800 × 1000" data-alt="Capa com foto de um semipreso ruivo com flores e pérolas"></div>
       <div>
         <h3>Portfólio de Impacto — Da Foto ao Agendamento</h3>
         <p>Como usar o celular que você já tem para mostrar o seu trabalho e receber pedidos.</p>
@@ -284,12 +301,7 @@
 <!-- 11. GARANTIA -->
 <section class="white guarantee-sec">
   <div class="guarantee">
-    <svg viewBox="0 0 190 220" role="img" aria-label="Selo de garantia de 7 dias">
-      <path d="M95 8 170 36v62c0 52-32 90-75 110C52 188 20 150 20 98V36Z" fill="#5e1a35"/>
-      <path d="M95 22 158 45v53c0 44-26 76-63 94-37-18-63-50-63-94V45Z" fill="none" stroke="#e2b765" stroke-width="3"/>
-      <text x="95" y="124" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="700" font-size="76" fill="#f3dca8">7</text>
-      <text x="95" y="152" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="800" font-size="18" letter-spacing="3" fill="#f3dca8">DIAS</text>
-    </svg>
+    <img class="selo" src="img/selo-garantia-7-dias.webp" alt="Selo de garantia de 7 dias" width="420" height="420" loading="lazy" decoding="async">
     <div>
       <span class="tag">Garantia de 7 dias</span>
       <h2>O risco é todo nosso</h2>
@@ -372,6 +384,8 @@
 </footer>
 
 <div class="sticky"><span>4 materiais em PDF<b>R$ 19,90</b></span><a class="btn" href="#oferta">Quero começar</a></div>
+
+<dialog class="zoom" aria-label="Página ampliada"><button type="button" data-fecha aria-label="Fechar">×</button><div><img alt=""></div></dialog>
 
 <script src="script.js"></script>
 </body>
