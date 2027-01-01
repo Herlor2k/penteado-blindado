@@ -1,9 +1,8 @@
 /* ============ PALCO 3D COMPARTILHADO ============
-   Fonte das cenas 3D da página. Os arquivos que a página usa (grampo.js, manequim.js e nucleo-*.js)
-   são gerados a partir desta pasta com o esbuild, rodando dentro da pasta 3d com o pacote three instalado:
-   npx esbuild src/grampo.js src/manequim.js --bundle --splitting --format=esm --minify --outdir=. --chunk-names=nucleo-[hash] */
+   Fonte da cena 3D da página. O arquivo que a página usa (3d/grampo.js) é gerado a partir desta pasta
+   com o esbuild, rodando dentro da pasta 3d com o pacote three instalado:
+   npx esbuild src/grampo.js --bundle --format=esm --minify --outdir=. */
 import * as THREE from "three";
-export { THREE };
 
 export const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 

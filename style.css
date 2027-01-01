@@ -121,20 +121,17 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .fact b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:2rem;line-height:1;color:var(--gold-soft);white-space:nowrap}
 .fact span{font-size:.95rem;line-height:1.4;color:#ecd4dc}
 
-/* ---------- 2. Peças 3D nas divisas ----------
-   O elemento tem altura zero. As duas seções em volta abrem espaço para a peça. */
-:root{--mw:440px;--mh:560px;--gr:480px}
+/* ---------- 2. Grampo 3D na divisa ----------
+   O elemento tem altura zero. As duas seções em volta abrem espaço para ele. */
+:root{--gr:480px}
 .chave{position:relative;z-index:3;height:0;pointer-events:none}
 .chave [data-cena]{position:relative;width:var(--w);height:var(--h);margin:0 auto;transform:translateY(calc(-50% + 13px))}
-.chave.manequim{--w:var(--mw);--h:var(--mh)}
 .chave.grampo{--w:var(--gr);--h:var(--gr)}
 .chave img,.chave canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 20px 16px rgba(42,10,23,.32))}
 .chave canvas{pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none}
 .chave canvas:active{cursor:grabbing}
 .chave .cena-ok img{visibility:hidden}
-.hero{padding-bottom:calc(var(--mh)/2 - 20px)}
-.chave.manequim + section{padding-top:calc(var(--mh)/2 + 24px)}
-.antes-grampo{padding-bottom:calc(var(--gr)/2 - 14px)}
+.hero{padding-bottom:calc(var(--gr)/2 - 14px)}
 .chave.grampo + section{padding-top:calc(var(--gr)/2 + 22px)}
 
 /* ---------- 3. Por dentro ---------- */
@@ -332,7 +329,7 @@ footer p{max-width:78ch}
 /* ---------- Tablet ---------- */
 @media (max-width:960px){
   section{padding:88px 0 72px}
-  :root{--mw:380px;--mh:484px;--gr:400px}
+  :root{--gr:400px}
   .hero{padding-top:26px}
   .hero-grid,.panel{grid-template-columns:1fr;gap:38px}
   .hero-grid{margin-top:34px}
@@ -346,7 +343,7 @@ footer p{max-width:78ch}
 /* ---------- Celular ---------- */
 @media (max-width:640px){
   body{font-size:16.5px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-  :root{--mw:320px;--mh:408px;--gr:350px}
+  :root{--gr:350px}
   section{padding:76px 0 60px}
   .head{margin-bottom:34px}
   .hero .btn,.cta .btn{width:100%}

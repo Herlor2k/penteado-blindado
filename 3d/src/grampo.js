@@ -1,7 +1,8 @@
 /* ============ GRAMPO U EM 3D ============
    Modelado por código: arame torcido à mão, folhas com nervura, pérolas e cristais.
    Como gerar o arquivo da página: veja o topo de comum.js. */
-import { THREE, V, sorteio, arame, brilhante, riscos, novoOuro, palco } from "./comum.js";
+import * as THREE from "three";
+import { V, sorteio, arame, brilhante, riscos, novoOuro, palco } from "./comum.js";
 
 /* ---------- Folha de metal: curva, com nervuras e borda fina ---------- */
 function folha(comp, larg, dobra, giro) {

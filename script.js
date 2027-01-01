@@ -307,10 +307,10 @@ document.querySelectorAll("[data-zoom]").forEach((b) =>
 // Fecha no X ou tocando fora da página.
 zoom.addEventListener("click", (e) => e.target.closest("img") || zoom.close());
 
-/* ---------- Peças 3D (manequim e grampo) ----------
-   Só baixam depois que a página carregou, quando chegam perto da tela.
+/* ---------- Grampo 3D ----------
+   Só baixa depois que a página carregou, quando chega perto da tela.
    Sem placa de vídeo ou com economia de dados, fica a imagem parada.
-   O giro é lento e contínuo. Com "reduzir movimento" ligado, elas só não seguem o mouse. */
+   O giro é lento e contínuo. Com "reduzir movimento" ligado, ele só não segue o mouse. */
 function pode3d() {
   if (navigator.connection?.saveData) return false;
   try {
