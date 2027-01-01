@@ -31,20 +31,82 @@ function capsula(x, y, z, ay, az, by, bz, r) {
 
 /* ---------- Medidas da cabeça ---------- */
 const HC = V(0, 1.6, 0); // centro da cabeça
-const RX = 0.74, RY = 0.98, RZF = 0.86, RZT = 0.9; // raios (frente e nuca)
+const RX = 0.7, RY = 0.98, RZF = 0.86, RZT = 0.9; // raios (frente e nuca)
+
+/* ---------- Anatomia em fatias ----------
+   Cada linha é um corte horizontal: [altura, meia largura, frente, costas, centro].
+   De frente, a meia largura desenha o oval do rosto. De lado, frente e costas desenham
+   o perfil: testa, queixo projetado, mandíbula subindo até a orelha e nuca. */
+const CABECA = [
+  [0.485, 0.08, 0.585, 0.46, 0.52], [0.52, 0.16, 0.655, 0.38, 0.5], [0.58, 0.245, 0.715, 0.25, 0.45],
+  [0.66, 0.335, 0.765, 0.05, 0.39], [0.76, 0.425, 0.8, -0.22, 0.3], [0.88, 0.51, 0.822, -0.52, 0.18],
+  [1.0, 0.575, 0.835, -0.7, 0.08], [1.15, 0.632, 0.845, -0.8, 0.02], [1.3, 0.67, 0.848, -0.857, 0],
+  [1.45, 0.692, 0.852, -0.889, 0], [1.6, RX, RZF, -RZT, 0],
+];
+const TRONCO = [
+  [-1.5, 0.78, 0.4, -0.4, 0], [-1.25, 0.96, 0.47, -0.47, -0.01], [-0.98, 1.1, 0.505, -0.53, -0.02],
+  [-0.7, 1.2, 0.495, -0.57, -0.04], [-0.43, 1.215, 0.45, -0.595, -0.07], [-0.26, 1.1, 0.4, -0.6, -0.1],
+  [-0.12, 0.86, 0.345, -0.59, -0.13], [0.02, 0.56, 0.275, -0.55, -0.15],
+  [0.16, 0.37, 0.2, -0.49, -0.15], [0.32, 0.26, 0.1, -0.39, -0.14], // termina dentro do pescoço, sem degrau
+];
+/* Liga as fatias com curvas suaves, sem ondular entre elas */
+function fatias(tab) {
+  const n = tab.length, N = 400, y0 = tab[0][0], y1 = tab[n - 1][0];
+  const colunas = [1, 2, 3, 4].map((c) => {
+    const h = [], d = [], m = new Array(n).fill(0);
+    for (let i = 0; i < n - 1; i++) {
+      h.push(tab[i + 1][0] - tab[i][0]);
+      d.push((tab[i + 1][c] - tab[i][c]) / h[i]);
+    }
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] * d[i] <= 0) continue;
+      const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+    m[0] = d[0];
+    const v = new Float32Array(N + 1);
+    for (let k = 0, i = 0; k <= N; k++) {
+      const y = lerp(y0, y1, k / N);
+      while (i < n - 2 && y > tab[i + 1][0]) i++;
+      const t = (y - tab[i][0]) / h[i], t2 = t * t, t3 = t2 * t;
+      v[k] = (2 * t3 - 3 * t2 + 1) * tab[i][c] + (t3 - 2 * t2 + t) * h[i] * m[i] + (3 * t2 - 2 * t3) * tab[i + 1][c] + (t3 - t2) * h[i] * m[i + 1];
+    }
+    return v;
+  });
+  return { y0, y1, N, colunas };
+}
+function corte(x, y, z, F, n = 2) {
+  const u = clamp((y - F.y0) / (F.y1 - F.y0), 0, 1) * F.N, i = Math.min(F.N - 1, Math.floor(u)), t = u - i;
+  const [a, zf, zb, zc] = F.colunas.map((c) => c[i] + (c[i + 1] - c[i]) * t);
+  const dz = z > zc ? zf - zc : zc - zb, px = Math.abs(x) / a, pz = Math.abs(z - zc) / dz;
+  const k0 = n === 2 ? Math.hypot(px, pz) : Math.pow(Math.pow(px, n) + Math.pow(pz, n), 1 / n);
+  const k1 = Math.hypot(px / a, pz / dz);
+  const d = k1 > 1e-6 ? (k0 * (k0 - 1)) / k1 : -Math.min(a, dz);
+  const fora = Math.max(F.y0 - y, y - F.y1, 0);
+  return fora > 0 ? Math.hypot(Math.max(d, 0), fora) : d;
+}
+const FC = fatias(CABECA), FT = fatias(TRONCO);
 
 /* ---------- Busto: distância até a superfície ---------- */
+const eixoPescoco = (y) => lerp(-0.2, -0.04, clamp((y + 0.2) / 1.3, 0, 1)); // o pescoço inclina para a frente
 function sdf(x, y, z) {
-  const qy = y - HC.y;
-  const afina = ss(-0.25, -0.98, qy); // o queixo é mais estreito que o crânio
-  const s = 1 - 0.2 * afina, sz = 1 - 0.08 * afina;
-  let d = elip(x / s, qy, z / sz, RX, RY, z > 0 ? RZF : RZT) * Math.min(s, sz);
-  d = smin(d, elip(x, y - 1.42, z - 0.8, 0.075, 0.19, 0.1), 0.1); // nariz
-  d = smin(d, capsula(x, y, z, -0.1, -0.1, 1.1, -0.02, 0.325), 0.2); // pescoço
-  let b = smin(elip(x, y + 0.55, z + 0.03, 1.42, 0.8, 0.6), elip(x, y + 0.78, z - 0.1, 1.05, 0.62, 0.52), 0.2);
-  b = smax(b, Math.abs(x) - 1.27, 0.06); // corte dos braços
-  b = smax(b, -(y + 1.15), 0.05); // base reta
-  return smin(d, b, 0.3);
+  let d = y > HC.y ? elip(x, y - HC.y, z, RX, RY, z > 0 ? RZF : RZT) : corte(x, y, z, FC);
+  d = smin(d, elip(x, y - 1.36, z - 0.8, 0.06, 0.2, 0.085), 0.1); // nariz, só insinuado
+  const pescoco = capsula(x, y, z, -0.2, -0.2, 1.1, -0.04, 0.305);
+  let b = corte(x, y, z, FT, 2.3);
+  b = smax(b, Math.abs(x) - 1.16 - 0.13 * (y + 0.5), 0.3); // corte dos braços
+  b = smax(b, -(y + 1.4), 0.07); // base reta
+  return smin(smin(d, pescoco, 0.1), b, 0.3);
+}
+/* Raio do pescoço numa altura e direção, para a gargantilha encostar na pele */
+function raioPescoco(y, th) {
+  const zc = eixoPescoco(y), sx = Math.sin(th), sz = Math.cos(th);
+  let lo = 0.1, hi = 0.7;
+  for (let i = 0; i < 22; i++) {
+    const m = (lo + hi) / 2;
+    sdf(sx * m, y, zc + sz * m) < 0 ? (lo = m) : (hi = m);
+  }
+  return lo;
 }
 
 /* ---------- Transforma a distância em malha (surface nets) ---------- */
@@ -130,7 +192,7 @@ function couro(a, e, off = 0) {
 }
 const upCouro = (p) => V(p.x / RX, (p.y - HC.y) / RY, p.z / 0.88).normalize();
 /* Linha onde o cabelo nasce: alta na testa, descendo pelas têmporas até a nuca */
-const LINHA = [[0, 0.58], [0.5, 0.46], [0.9, 0.17], [1.35, -0.06], [1.85, -0.27], [2.45, -0.5], [Math.PI, -0.58]];
+const LINHA = [[0, 0.6], [0.5, 0.47], [0.9, 0.14], [1.2, -0.16], [1.5, -0.36], [1.9, -0.47], [2.45, -0.55], [Math.PI, -0.58]];
 function linha(a) {
   const x = Math.min(Math.abs(a), Math.PI);
   for (let i = 1; i < LINHA.length; i++)
@@ -184,7 +246,7 @@ function mecha(pts, ups, o) {
     B.crossVectors(T, ups[i]).normalize();
     N.crossVectors(B, T);
     const t = i / (n - 1);
-    const forma = (0.85 + 0.15 * ss(0, o.raiz ?? 0.08, t)) * lerp(1, o.ponta ?? 0.45, ss(o.iniPonta ?? 0.72, 1, t)) * (1 + 0.1 * Math.sin(t * 13 + semente));
+    const forma = lerp(o.raizMin ?? 0.85, 1, ss(0, o.raiz ?? 0.08, t)) * lerp(1, o.ponta ?? 0.45, ss(o.iniPonta ?? 0.72, 1, t)) * (1 + 0.1 * Math.sin(t * 13 + semente));
     const w = o.larg * forma * 0.5, e = o.esp * forma * 0.5 * (0.08 + 0.92 * ss(0, o.cunha ?? 0.1, t));
     const tom = lerp(esc, 1, ss(0, 0.2, t)) * (o.tomFim ? lerp(1, o.tomFim, ss(0.5, 1, t)) : 1);
     for (let j = 0; j <= L; j++) {
@@ -308,8 +370,8 @@ function montarCabelo() {
     for (const sg of [-1, 1])
       for (const [camada, desvio] of [[1, 0], [0.6, 0.035], [0.25, -0.02]]) {
         const a0 = sg * (1.1 + k * 0.075 + desvio + (rnd() - 0.5) * 0.02);
-        const e0 = linha(a0) - 0.015 + (rnd() - 0.5) * 0.02, a1 = a0 * 0.82, e1 = 1.2;
-        const vol = 0.15 * camada + 0.03;
+        const e0 = linha(a0) - 0.015 + (rnd() - 0.5) * 0.02, a1 = a0 * lerp(0.82, 1.03, ss(1.3, 2.2, Math.abs(a0))), e1 = 1.2;
+        const vol = lerp(0.15, 0.11, ss(1.5, 2.2, Math.abs(a0))) * camada + 0.03;
         const pts = caminho((t) => couro(
           a0 + (a1 - a0) * ss(0, 1, t),
           e0 + (e1 - e0) * t,
@@ -322,8 +384,8 @@ function montarCabelo() {
     for (const sg of [-1, 1])
       for (const camada of [1, 0.45]) {
         const a0 = sg * Math.min(Math.PI - 0.02, 2.22 + k * 0.072 + (camada < 1 ? 0.036 : 0) + (rnd() - 0.5) * 0.02);
-        const e0 = linha(a0) - 0.015 + (rnd() - 0.5) * 0.02, a1 = sg * (Math.PI - (Math.PI - Math.abs(a0)) * 0.55), e1 = 1.15;
-        const pts = caminho((t) => couro(a0 + (a1 - a0) * t, e0 + (e1 - e0) * t, 0.014 + 0.03 * t + (0.06 * camada + 0.015) * Math.sin(Math.PI * t)), 0.03, 60, 1 + rnd());
+        const e0 = linha(a0) - 0.015 + (rnd() - 0.5) * 0.02, a1 = sg * (Math.PI - (Math.PI - Math.abs(a0)) * 0.92), e1 = 1.15;
+        const pts = caminho((t) => couro(a0 + (a1 - a0) * t, e0 + (e1 - e0) * t, 0.014 + 0.03 * t + (lerp(0.11, 0.06, ss(2.2, 2.7, Math.abs(a0))) * camada + 0.015) * Math.sin(Math.PI * t)), 0.03, 60, 1 + rnd());
         geos.push(mecha(pts, sobreCouro(pts), { larg: 0.1, esp: 0.058, cor: corDoCabelo(base, rnd), semente: rnd() * 9, ponta: 0.6, corte: corteRaiz(a0) }));
       }
 
@@ -363,26 +425,48 @@ function montarCabelo() {
   anel(0.72, 7, 0.11, 0.23, 0.6);
   anel(0.22, 3, 0.1, 0.22, 0.1);
 
-  /* Cachos caindo perto do rosto e na nuca */
-  const cachoPendente = (topo, comp, raio, voltas, lado, fase) => {
-    const pts = [], ups = [], ruido = rnd() * 9;
-    for (let i = 0; i <= 220; i++) {
-      const t = i / 220, th = fase + lado * t * voltas * Math.PI * 2;
-      const eixoP = topo.clone().add(V(lado * 0.07 * t + Math.sin(t * 5 + ruido) * 0.015, -comp * t, 0.05 * t * t));
-      const rad = V(Math.cos(th), 0.18 * Math.sin(th * 0.5), Math.sin(th)).normalize();
-      const r = raio * (1 - 0.3 * t) * (0.3 + 0.7 * ss(0, 0.12, t)) * (1 + 0.12 * Math.sin(t * 17 + ruido));
-      pts.push(eixoP.addScaledVector(rad, r));
-      ups.push(rad);
+  /* Cachos caindo perto do rosto e na nuca.
+     Cada um nasce dentro do penteado, por baixo das mechas presas. Sai pela borda do cabelo
+     ainda liso e só depois começa a enrolar. */
+  const cachoPendente = (a, o) => {
+    const lado = Math.sign(a), e0 = linha(a), ruido = rnd() * 9;
+    for (const fio of o.fios ?? [0, 1, 2]) {
+      const leque = (fio - 1) * 0.075; // na raiz as mechas se abrem e depois se juntam
+      const fim = couro(a + leque * 0.4, e0 - 0.13, o.fora), eixo = couro(a, e0 - 0.13, o.fora);
+      const guia = new THREE.CatmullRomCurve3([
+        couro(a + leque, e0 + 0.36, 0.02), couro(a + leque, e0 + 0.17, 0.028), couro(a + leque * 0.8, e0 + 0.02, 0.04), fim.clone(),
+        eixo.clone().add(V(lado * o.abre * 0.35, -o.comp * 0.3, o.frente * 0.3)),
+        eixo.clone().add(V(lado * o.abre * 0.8, -o.comp * 0.65, o.frente * 0.7)),
+        eixo.clone().add(V(lado * o.abre, -o.comp, o.frente)),
+      ]);
+      const n = 260, pts = [], ups = [];
+      const ini = 0.2; // até aqui a mecha desce lisa
+      const u0 = upCouro(guia.getPointAt(ini)), fase = Math.atan2(u0.z, u0.x);
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, p = guia.getPointAt(t), h = clamp((t - ini) / (1 - ini), 0, 1);
+        const junta = (fio - 1) * (1 - h * h); // as três mechas se fecham numa ponta só
+        const th = fase + junta * 0.55 + lado * Math.pow(h, 1.12) * o.voltas * Math.PI * 2;
+        const rad = V(Math.cos(th), 0, Math.sin(th)), w = ss(0, 0.16, h);
+        const r = o.raio * ss(0.02, 0.36, h) * (1 - 0.35 * h) * (1 + 0.1 * Math.sin(h * 15 + ruido)) * (1 - 0.1 * junta);
+        pts.push(p.addScaledVector(rad, r));
+        ups.push(upCouro(p).lerp(rad, w).normalize());
+      }
+      const c = new THREE.CatmullRomCurve3(pts), m = Math.round(c.getLength() / 0.014);
+      c.arcLengthDivisions = 800;
+      const sp = [], su = [];
+      for (let i = 0; i <= m; i++) {
+        const t = c.getUtoTmapping(i / m);
+        sp.push(c.getPoint(t));
+        su.push(ups[Math.round(t * n)]);
+      }
+      geos.push(mecha(sp, su, { larg: o.larg, esp: 0.046, cor: corDoCabelo(base, rnd, 0.7), semente: rnd() * 9, raiz: 0.12, raizMin: 0.7, cunha: 0.1, ponta: 0.08, iniPonta: 0.74, tomFim: 1.1, escurece: 0.9 }));
     }
-    const c = new THREE.CatmullRomCurve3(pts), m = Math.round(c.getLength() / 0.012);
-    const sp = c.getSpacedPoints(m), su = sp.map((p, i) => ups[Math.round((i / m) * 220)]);
-    geos.push(mecha(sp, su, { larg: 0.1, esp: 0.046, cor: corDoCabelo(base, rnd), semente: rnd() * 9, raiz: 0.05, cunha: 0.01, ponta: 0.1, iniPonta: 0.8, tomFim: 1.12 }));
   };
   for (const lado of [-1, 1]) {
-    cachoPendente(couro(lado * 1.3, -0.12, 0.13), 0.7, 0.092, 2.9, lado, 0.3);
-    cachoPendente(couro(lado * 1.6, -0.2, 0.12), 0.58, 0.088, 2.5, lado, 1.7);
-    cachoPendente(couro(lado * 1.9, -0.28, 0.11), 0.46, 0.08, 2.1, lado, 3.1);
-    cachoPendente(couro(lado * 2.55, -0.44, 0.09), 0.36, 0.072, 1.8, lado, 2.5);
+    cachoPendente(lado * 1.12, { comp: 1.02, raio: 0.082, voltas: 3, fora: 0.075, abre: 0.075, frente: 0.06, larg: 0.088 });
+    cachoPendente(lado * 1.5, { comp: 0.8, raio: 0.098, voltas: 2.7, fora: 0.08, abre: 0.12, frente: 0.03, larg: 0.105 });
+    cachoPendente(lado * 1.95, { comp: 0.66, raio: 0.095, voltas: 2.3, fora: 0.08, abre: 0.1, frente: -0.05, larg: 0.105 });
+    cachoPendente(lado * 2.62, { comp: 0.5, raio: 0.08, voltas: 1.9, fora: 0.065, abre: 0.04, frente: -0.07, larg: 0.09 });
   }
   return mergeGeometries(geos);
 }
@@ -472,7 +556,7 @@ function enfeite(J, p, n, rnd, esc = 1) {
 function montarEnfeites(J) {
   const rnd = sorteio(5);
   for (const sg of [-1, 1]) {
-    for (const [a, e, off, esc] of [[0.95, 0.78, 0.3, 1], [1.45, 0.42, 0.2, 0.9], [2.25, 0.5, 0.11, 0.85]]) {
+    for (const [a, e, off, esc] of [[0.95, 0.78, 0.3, 1], [1.45, 0.42, 0.165, 0.9], [2.25, 0.5, 0.135, 0.85]]) {
       const n = normalCouro(sg * a, e);
       enfeite(J, couro(sg * a, e, off), n, rnd, esc);
     }
@@ -484,8 +568,10 @@ function montarEnfeites(J) {
 }
 
 function montarGargantilha(J) {
-  const yC = 0.4, zC = -0.06, rx = 0.345, rz = 0.335;
-  const c = (th) => V(rx * Math.sin(th), yC - 0.06 * Math.pow(Math.max(0, Math.cos(th)), 3), zC + rz * Math.cos(th));
+  const c = (th) => {
+    const y = 0.25 - 0.06 * Math.pow(Math.max(0, Math.cos(th)), 3), raio = raioPescoco(y, th) + 0.011;
+    return V(raio * Math.sin(th), y, eixoPescoco(y) + raio * Math.cos(th));
+  };
   const fora = (th) => V(Math.sin(th), 0, Math.cos(th));
   const elos = 118;
   for (let i = 0; i < elos; i++) {
@@ -523,7 +609,7 @@ function montarManequim() {
   const pele = new THREE.MeshPhysicalMaterial({
     color: "#f3efe9", roughness: 0.46, clearcoat: 0.25, clearcoatRoughness: 0.35, sheen: 0.3, sheenColor: new THREE.Color("#ffffff"), sheenRoughness: 0.6,
   });
-  poe(superficie(sdf, V(-1.45, -1.22, -0.98), V(1.45, 2.62, 1.04), 0.028), pele);
+  poe(superficie(sdf, V(-1.26, -1.48, -0.98), V(1.26, 2.64, 1.0), 0.027), pele);
 
   const [fios, relevo] = texturaFios();
   const cabelo = new THREE.MeshPhysicalMaterial({
@@ -560,7 +646,7 @@ export function iniciar(el, opcoes = {}) {
   return palco(el, {
     ...opcoes,
     montar: montarManequim,
-    camera: { fov: 24, z: 10.7, y: 1.25, alvo: 0.96 },
+    camera: { fov: 24, z: 11.4, y: 1.15, alvo: 0.81 },
     luz: { forca: 2.1, pos: [-3.6, 6.2, 6.4], alvo: 0.9, area: 2.4, mapa: 2048, longe: 20, suave: 4, bias: -0.0004, normalBias: 0.02 },
     luzesExtras: (cena) => {
       const contra = new THREE.DirectionalLight("#ffd6b0", 1.2); // contraluz: contorno dourado no cabelo

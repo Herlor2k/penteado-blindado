@@ -226,7 +226,7 @@ export function palco(el, cfg) {
   el.append(tela);
   el.classList.add("cena-ok");
   new ResizeObserver(ajustar).observe(el);
-  if (parado) return { girar: (y) => { eixo.rotation.y = rotY + y; renderer.render(cena, camera); } };
+  if (parado) return { girar: (y) => { giro = y; desenhar(); } };
 
   /* Arrastar gira a peça. No celular, arrastar para cima ou para baixo continua rolando a página. */
   tela.addEventListener("pointerdown", (ev) => {
