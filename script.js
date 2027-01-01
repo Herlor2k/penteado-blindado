@@ -307,9 +307,10 @@ document.querySelectorAll("[data-zoom]").forEach((b) =>
 // Fecha no X ou tocando fora da página.
 zoom.addEventListener("click", (e) => e.target.closest("img") || zoom.close());
 
-/* ---------- Grampo 3D ----------
-   Só baixa depois que a página carregou. Sem placa de vídeo ou com economia de dados,
-   fica a imagem parada. O giro é lento e contínuo. Com "reduzir movimento" ligado, ele só não segue o mouse. */
+/* ---------- Peças 3D (manequim e grampo) ----------
+   Só baixam depois que a página carregou, quando chegam perto da tela.
+   Sem placa de vídeo ou com economia de dados, fica a imagem parada.
+   O giro é lento e contínuo. Com "reduzir movimento" ligado, elas só não seguem o mouse. */
 function pode3d() {
   if (navigator.connection?.saveData) return false;
   try {
@@ -320,16 +321,20 @@ function pode3d() {
     return false;
   }
 }
-function abreGrampo() {
-  const el = document.querySelector("[data-cena]");
+function abre3d() {
   if (!pode3d()) return;
-  new IntersectionObserver(
-    ([en], io) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      import("./3d/grampo.js").then((m) => m.iniciar(el, { calmo: matchMedia("(prefers-reduced-motion: reduce)").matches })).catch((e) => console.warn("O grampo 3D não abriu:", e));
-    },
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(
+    (entradas) =>
+      entradas.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        import(`./3d/${en.target.dataset.cena}.js`)
+          .then((m) => m.iniciar(en.target, { calmo }))
+          .catch((e) => console.warn("A peça 3D não abriu:", e));
+      }),
     { rootMargin: "500px" }
-  ).observe(el);
+  );
+  document.querySelectorAll("[data-cena]").forEach((el) => io.observe(el));
 }
-document.readyState === "complete" ? abreGrampo() : addEventListener("load", abreGrampo, { once: true });
+document.readyState === "complete" ? abre3d() : addEventListener("load", abre3d, { once: true });

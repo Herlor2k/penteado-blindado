@@ -44,4 +44,4 @@ Os depoimentos (11 a 14) ficam escondidos até existir o primeiro print real.
 |---|---|
 | `pagina-…` (6 arquivos) | Páginas dos PDFs, em "Veja algumas páginas por dentro" |
 | `fio-liso`, `fio-ondulado`, `fio-cacheado`, `fio-crespo` | Fotos dos tipos de cabelo |
-| `02-grampo-3d` | Imagem reserva do grampo, para aparelhos sem 3D |
+| `manequim-3d`, `grampo-3d` | Imagens reserva das peças 3D, para aparelhos sem 3D |
