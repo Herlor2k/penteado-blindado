@@ -331,7 +331,7 @@ footer p{max-width:78ch}
   .hero{padding-top:26px}
   .hero-grid,.panel{grid-template-columns:1fr;gap:38px}
   .hero-grid{margin-top:34px}
-  .hero-visual{max-width:560px;width:100%;margin-inline:auto}
+  .hero-visual{max-width:560px;width:100%;margin:-48px auto 0} /* anula o espaço da grade: o grampo fica colado na headline */
   .places,.track,.galeria{grid-template-columns:1fr 1fr}
   .paginas{grid-template-columns:repeat(3,1fr)}
   .materiais{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
