@@ -75,18 +75,23 @@ document.querySelectorAll("[data-checkout]").forEach((a) => {
 const ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg>';
 
+const ICON_VIDEO =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>';
+
 function showEmpty(slot) {
   // Depoimento que ainda não existe não aparece para o visitante.
   if (slot.closest("[data-auto]")) return slot.closest("li").remove();
-  const n = slot.dataset.img.split("-")[0];
+  const nome = slot.dataset.img || slot.dataset.video;
+  const n = nome.split("-")[0];
   const ph = document.createElement("div");
   ph.className = "slot-ph";
-  ph.innerHTML = `${ICON}<b>Imagem ${n}</b><span></span><small>${slot.dataset.img} · ${slot.dataset.size} px</small>`;
+  ph.innerHTML = `${slot.dataset.video ? ICON_VIDEO : ICON}<b>${slot.dataset.video ? "Vídeo" : "Imagem"} ${n}</b><span></span><small>${nome} · ${slot.dataset.size} px</small>`;
   ph.querySelector("span").textContent = slot.dataset.label;
   slot.append(ph);
 }
 
 function loadSlot(slot) {
+  if (slot.dataset.video) return showEmpty(slot); // vídeo ainda não enviado
   const exts = ["webp", "png", "jpg"];
   const next = () => {
     const ext = exts.shift();

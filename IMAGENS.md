@@ -12,6 +12,7 @@ A seção de depoimentos fica escondida até existir o primeiro print real.
 | `12-depoimento-2` | 900 × 1600 | Print real de depoimento (2) |
 | `13-depoimento-3` | 900 × 1600 | Print real de depoimento (3) |
 | `14-depoimento-4` | 900 × 1600 | Print real de depoimento (4) |
+| `02-video-vertical` | 1080 × 1920 | Vídeo vertical em MP4, logo antes de "Nunca fez um penteado?". Este não entra sozinho: precisa ser ligado na página quando chegar |
 
 ## Já estão na página
 
