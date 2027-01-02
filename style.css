@@ -128,6 +128,35 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .hero-grampo.cena-ok img{visibility:hidden}
 .hero + section{padding-top:72px}
 
+/* ---------- 2. Aulas em vídeo ---------- */
+/* As imagens são das aulas. O player é só desenho (CSS) por cima: indica que é vídeo, não toca nada.
+   As medidas em cqi acompanham a largura de cada card; as em px valem nos navegadores antigos. */
+:root{
+  --ico-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M4.5 2.6v10.8L13.4 8z'/%3E%3C/svg%3E");
+  --ico-tela:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'/%3E%3C/svg%3E");
+}
+.aulas{display:flex;flex-wrap:wrap;justify-content:center;--g:18px;--n:5;gap:var(--g)}
+.aula{position:relative;flex:0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n));aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+  background:var(--wine-900);container-type:inline-size;box-shadow:0 18px 34px -22px rgba(74,18,41,.6)}
+.aula img{width:100%;height:100%;object-fit:cover}
+/* botão de play no centro */
+.aula::before{content:"";position:absolute;z-index:1;left:50%;top:46%;width:44px;width:21cqi;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:rgba(42,10,23,.46) var(--ico-play) 58% 50%/42% no-repeat;border:2px solid rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 6px 18px rgba(20,4,10,.35)}
+/* barra de controles: play, linha do tempo e tela cheia */
+.aula::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;height:17cqi;
+  background:var(--ico-play) 12px 62%/12px no-repeat,var(--ico-tela) calc(100% - 12px) 62%/13px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 34px 64%/12% 3px no-repeat,
+    linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 34px 64%/calc(100% - 68px) 3px no-repeat,
+    linear-gradient(transparent,rgba(20,4,10,.78));
+  background:var(--ico-play) 6cqi 62%/6cqi no-repeat,var(--ico-tela) calc(100% - 6cqi) 62%/6.5cqi no-repeat,
+    linear-gradient(var(--gold),var(--gold)) 16cqi 64%/12% 3px no-repeat,
+    linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 16cqi 64%/calc(100% - 32cqi) 3px no-repeat,
+    linear-gradient(transparent,rgba(20,4,10,.78))}
+.aula span{position:absolute;z-index:1;left:8px;top:8px;left:4cqi;top:4cqi;padding:2px 8px 3px;border-radius:999px;
+  background:rgba(42,10,23,.72);color:var(--gold-soft);font-size:11px;font-size:max(10px,5.4cqi);font-weight:700;line-height:1.3;letter-spacing:.02em}
+.aulas-nota{text-align:center;margin-top:22px;font-size:.95rem;color:var(--muted)}
+
 /* ---------- 3. Por dentro ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:42px}
 .tabs button{min-height:46px;padding:10px 22px;border-radius:99px;background:transparent;border:1.5px solid rgba(243,220,168,.3);color:#f0dde3;font-weight:600;cursor:pointer;
@@ -339,6 +368,7 @@ footer p{max-width:78ch}
   .hero-grid{margin-top:34px}
   .hero-visual{max-width:560px;width:100%;margin:-48px auto 0} /* anula o espaço da grade: o grampo fica colado na headline */
   .places,.track{grid-template-columns:1fr 1fr}
+  .aulas{--n:4}
   .paginas{grid-template-columns:repeat(3,1fr)}
   .materiais{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
   .bonus{grid-template-columns:240px 1fr;gap:32px;padding-right:28px}
@@ -350,6 +380,8 @@ footer p{max-width:78ch}
   :root{--gr:300px}
   .hero{padding-bottom:40px}
   .hero + section{padding-top:56px}
+  .aulas{--n:2;--g:12px}
+  .aula{border-radius:10px}
   .dado{margin-bottom:40px;padding-bottom:34px}
   section{padding:76px 0 60px}
   .head{margin-bottom:34px}
