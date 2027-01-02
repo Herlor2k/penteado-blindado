@@ -47,4 +47,5 @@ A seção de depoimentos fica escondida até existir o primeiro print real.
 | `pagina-…` (6 arquivos) | Páginas dos PDFs, em "Veja algumas páginas por dentro" |
 | `fio-liso`, `fio-ondulado`, `fio-cacheado`, `fio-crespo` | Fotos dos tipos de cabelo |
 | `grampo-3d` | Imagem reserva do grampo, para aparelhos sem 3D |
-| `aula-01` a `aula-10` | 800 × 450. Imagens das 10 aulas em vídeo, logo depois do topo. Estas precisam ser `.webp` com o mesmo nome |
+| `aula-01` a `aula-10` | 800 × 450. Imagens das 10 aulas em vídeo: na seção logo depois do topo (precisam ser `.webp`) e nas fichas dos 20 penteados |
+| `aula-09-grande`, `aula-02-grande` | 1000 × 563. Telas inclinadas da aula na oferta e em "O que você recebe" (precisam ser `.webp`) |
