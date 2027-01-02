@@ -259,9 +259,8 @@ h1 em,h2 em{font-style:italic;color:var(--wine-700)}
 .n1{--n:33%}.n2{--n:66%}.n3{--n:100%}
 .trilho .slot-ph{padding:10px;font-size:.8rem;gap:2px}
 .trilho .slot-ph svg{display:none}
-.trilho .tipo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--wine-700)}
+.trilho .tipo{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted)}
 .tipo i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--wine-700) var(--ico-play) 60% 50%/10px no-repeat}
-.mods-note{text-align:center;margin-top:24px;color:var(--muted)}
 
 /* ---------- 7B. Os materiais ---------- */
 .materiais{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
